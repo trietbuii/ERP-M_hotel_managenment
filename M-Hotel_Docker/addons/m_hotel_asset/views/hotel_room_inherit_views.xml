@@ -6,18 +6,19 @@
         <field name="inherit_id" ref="m_hotel_base.view_hotel_room_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[hasclass('oe_title')]" position="before">
-                <div class="oe_button_box" name="button_box">
+                <div class="oe_button_box" name="button_box" groups="m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_manager">
                     <button name="action_view_equipments" type="object" class="oe_stat_button" icon="fa-television">
                         <field name="equipment_count" widget="statinfo" string="Thiết bị"/>
                     </button>
-                    <button name="action_view_maintenances" type="object" class="oe_stat_button" icon="fa-wrench">
+                    <button name="action_view_maintenances" type="object" class="oe_stat_button" icon="fa-wrench"
+                            groups="m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager">
                         <field name="maintenance_count" widget="statinfo" string="Bảo trì"/>
                     </button>
                 </div>
             </xpath>
             <xpath expr="//notebook" position="inside">
                 <page string="Trang Thiết Bị Trong Phòng" name="equipments">
-                    <field name="equipment_ids">
+                    <field name="equipment_ids" readonly="not can_edit_master">
                         <list>
                             <field name="name"/>
                             <field name="serial_no"/>

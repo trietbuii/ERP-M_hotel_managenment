@@ -27,9 +27,15 @@
         <field name="arch" type="xml">
             <form string="Sự Cố Buồng Phòng">
                 <header>
-                    <button name="action_start" string="Bắt Đầu Xử Lý" type="object" class="btn-primary" invisible="state != 'reported'"/>
-                    <button name="action_resolve" string="Đã Khắc Phục Hoàn Tất" type="object" class="btn-success" invisible="state != 'in_progress'"/>
-                    <button name="action_cancel" string="Hủy Sự Cố" type="object" invisible="state in ('resolved', 'cancel')"/>
+                    <button name="action_start" string="Bắt Đầu Xử Lý" type="object" class="btn-primary"
+                            invisible="state != 'reported'"
+                            groups="m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_resolve" string="Đã Khắc Phục Hoàn Tất" type="object" class="btn-success"
+                            invisible="state not in ('reported', 'in_progress')"
+                            groups="m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_cancel" string="Hủy Sự Cố" type="object"
+                            invisible="state in ('resolved', 'cancel')"
+                            groups="m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
                     <field name="state" widget="statusbar" statusbar_visible="reported,in_progress,resolved"/>
                 </header>
                 <sheet>

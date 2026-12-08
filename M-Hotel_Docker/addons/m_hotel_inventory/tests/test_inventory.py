@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo.tests.common import TransactionCase
+from odoo.exceptions import ValidationError
 
 class TestHotelInventory(TransactionCase):
 
@@ -67,3 +68,19 @@ class TestHotelInventory(TransactionCase):
         task.action_complete()
         consumed = self.env['hotel.task.supply.consumed'].search([('task_id', '=', task.id)])
         self.assertEqual(consumed.mapped('product_id').ids, [self.supply.id])
+
+    def test_03_prevent_duplicate_supply_norm(self):
+        """TC: Chặn tạo trùng định mức cùng hạng phòng, vật tư, loại dọn và cơ sở"""
+        with self.assertRaises(ValidationError):
+            self.env['hotel.supply.norm'].create({
+                'room_type_id': self.room_type.id,
+                'product_id': self.supply.id,
+                'quantity': 5.0,
+                'task_type': 'all',
+                'company_id': self.norm.company_id.id if self.norm.company_id else False,
+            })
+
+    def test_04_positive_quantity_constraint(self):
+        """TC: Chặn nhập số lượng định mức <= 0"""
+        with self.assertRaises(ValidationError):
+            self.norm.write({'quantity': 0.0})

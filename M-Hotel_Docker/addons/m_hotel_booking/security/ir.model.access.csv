@@ -6,3 +6,4 @@ access_hotel_booking_line_receptionist,hotel.booking.line.receptionist,model_hot
 access_hotel_booking_line_manager,hotel.booking.line.manager,model_hotel_booking_line,m_hotel_base.group_hotel_manager,1,1,1,1
 access_hotel_booking_line_accountant,hotel.booking.line.accountant,model_hotel_booking_line,m_hotel_base.group_hotel_accountant,1,0,0,0
 access_hotel_booking_wizard_user,hotel.room.search.wizard.user,model_hotel_room_search_wizard,m_hotel_base.group_hotel_receptionist,1,1,1,1
+access_hotel_booking_wizard_manager,hotel.room.search.wizard.manager,model_hotel_room_search_wizard,m_hotel_base.group_hotel_manager,1,1,1,1

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- 1. Ban Giám Đốc -->
+        <record id="dept_role_manager" model="hotel.department.role">
+            <field name="sequence">1</field>
+            <field name="name">Ban Giám Đốc</field>
+            <field name="code">manager</field>
+            <field name="group_id" ref="m_hotel_base.group_hotel_manager"/>
+            <field name="color">10</field>
+            <field name="demo_login">bangiamdoc / admin / triet.bm</field>
+            <field name="branch_policy">Liên chi nhánh (Gia Lai &amp; Vũng Tàu)</field>
+            <field name="allowed_apps">M-Hotel, Hóa đơn, Mua hàng, Tồn kho, Bảo dưỡng, Liên hệ, Cài đặt</field>
+            <field name="allowed_menus_summary">Toàn quyền tất cả menu: Sơ đồ phòng, Lễ tân, Buồng phòng, Khách hàng, Kho &amp; Vật tư, Kỹ thuật, Tài chính, Báo cáo Pivot/Graph, Phân quyền &amp; Cấu hình.</field>
+            <field name="restricted_summary">Không giới hạn — Giám sát hợp nhất cả 2 chi nhánh</field>
+            <field name="description">Điều hành tổng thể chuỗi Khách Sạn M, phê duyệt bảng giá mùa/lễ, quản lý phân quyền nhân sự và phân tích báo cáo doanh thu/công suất đa chi nhánh.</field>
+            <field name="perm_room_map" eval="True"/>
+            <field name="perm_booking" eval="True"/>
+            <field name="perm_guest" eval="True"/>
+            <field name="perm_housekeeping" eval="True"/>
+            <field name="perm_incident" eval="True"/>
+            <field name="perm_maintenance" eval="True"/>
+            <field name="perm_inventory" eval="True"/>
+            <field name="perm_purchase" eval="True"/>
+            <field name="perm_accounting" eval="True"/>
+            <field name="perm_report_config" eval="True"/>
+        </record>
+
+        <!-- 2. Bộ phận Lễ tân -->
+        <record id="dept_role_receptionist" model="hotel.department.role">
+            <field name="sequence">2</field>
+            <field name="name">Bộ phận Lễ tân</field>
+            <field name="code">receptionist</field>
+            <field name="group_id" ref="m_hotel_base.group_hotel_receptionist"/>
+            <field name="color">4</field>
+            <field name="demo_login">bophanletan / letan / thao.dd</field>
+            <field name="branch_policy">Theo chi nhánh trực ca</field>
+            <field name="allowed_apps">Khách Sạn (M-Hotel), Hóa đơn, Liên hệ, Thảo luận</field>
+            <field name="allowed_menus_summary">Sơ Đồ &amp; Phòng, Lễ Tân &amp; Đặt Phòng (Tìm phòng trống, Đặt phòng, Check-in/out, Folio, Xuất hóa đơn thu tiền), Hồ Sơ Khách Lưu Trú, Báo Cáo Sự Cố Phòng.</field>
+            <field name="restricted_summary">Bảng điều phối dọn phòng, Kỹ thuật &amp; Thiết bị, Kho &amp; Mua hàng, Báo cáo quản trị, Cấu hình &amp; Phân quyền.</field>
+            <field name="description">Tiếp nhận đặt phòng đa kênh, kiểm tra phòng trống, làm thủ tục Check-in/Check-out, ghi nhận dịch vụ Minibar, báo sự cố phòng và lập hóa đơn thu tiền tại quầy.</field>
+            <field name="perm_room_map" eval="True"/>
+            <field name="perm_booking" eval="True"/>
+            <field name="perm_guest" eval="True"/>
+            <field name="perm_housekeeping" eval="False"/>
+            <field name="perm_incident" eval="True"/>
+            <field name="perm_maintenance" eval="False"/>
+            <field name="perm_inventory" eval="False"/>
+            <field name="perm_purchase" eval="False"/>
+            <field name="perm_accounting" eval="True"/>
+            <field name="perm_report_config" eval="False"/>
+        </record>
+
+        <!-- 3. Bộ phận Buồng phòng -->
+        <record id="dept_role_housekeeping" model="hotel.department.role">
+            <field name="sequence">3</field>
+            <field name="name">Bộ phận Buồng phòng</field>
+            <field name="code">housekeeping</field>
+            <field name="group_id" ref="m_hotel_base.group_hotel_housekeeping"/>
+            <field name="color">3</field>
+            <field name="demo_login">bophanbuongphong / buongphong / phuc.th</field>
+            <field name="branch_policy">Theo chi nhánh làm việc</field>
+            <field name="allowed_apps">Khách Sạn (M-Hotel), Thảo luận</field>
+            <field name="allowed_menus_summary">Sơ Đồ Phòng Trực Quan, Bảng Nhiệm Vụ Dọn Phòng (Bắt đầu dọn, Hoàn thành phòng sạch &amp; tự động trừ định mức), Báo Cáo &amp; Nghiệm Thu Sự Cố Phòng.</field>
+            <field name="restricted_summary">Đặt phòng &amp; Giá, Hồ sơ CCCD Khách hàng (Liên hệ), Kỹ thuật, Kho &amp; Mua hàng, Hóa đơn, Báo cáo quản trị, Cấu hình.</field>
+            <field name="description">Nhận nhiệm vụ dọn phòng tự động sau Check-out hoặc dọn định kỳ, cập nhật trạng thái phòng sạch theo thời gian thực, lập biên bản khóa phòng khi phát hiện hư hỏng và nghiệm thu sau sửa chữa.</field>
+            <field name="perm_room_map" eval="True"/>
+            <field name="perm_booking" eval="False"/>
+            <field name="perm_guest" eval="False"/>
+            <field name="perm_housekeeping" eval="True"/>
+            <field name="perm_incident" eval="True"/>
+            <field name="perm_maintenance" eval="False"/>
+            <field name="perm_inventory" eval="False"/>
+            <field name="perm_purchase" eval="False"/>
+            <field name="perm_accounting" eval="False"/>
+            <field name="perm_report_config" eval="False"/>
+        </record>
+
+        <!-- 4. Bộ phận Kỹ thuật & Bảo trì -->
+        <record id="dept_role_maintenance" model="hotel.department.role">
+            <field name="sequence">4</field>
+            <field name="name">Bộ phận Kỹ thuật &amp; Bảo trì</field>
+            <field name="code">maintenance</field>
+            <field name="group_id" ref="m_hotel_base.group_hotel_maintenance"/>
+            <field name="color">2</field>
+            <field name="demo_login">bophankythuat / kythuat / tuan.ma</field>
+            <field name="branch_policy">Theo chi nhánh phụ trách</field>
+            <field name="allowed_apps">Khách Sạn (M-Hotel), Bảo dưỡng, Thảo luận</field>
+            <field name="allowed_menus_summary">Sơ Đồ Phòng Trực Quan (tra cứu trạng thái phòng trống/có khách), Kỹ Thuật &amp; Thiết Bị (Thiết bị theo phòng, Phiếu sửa chữa &amp; Bảo dưỡng định kỳ), Biên Bản Sự Cố Phòng.</field>
+            <field name="restricted_summary">Đặt phòng, Hồ sơ Khách hàng, Bảng dọn phòng, Kho &amp; Mua hàng, Hóa đơn, Báo cáo doanh thu, Cấu hình.</field>
+            <field name="description">Quản lý hồ sơ thiết bị gắn mã Serial theo phòng, tiếp nhận xử lý phiếu sửa chữa sự cố khẩn cấp (Corrective) và thực hiện kế hoạch bảo dưỡng định kỳ (Preventive).</field>
+            <field name="perm_room_map" eval="True"/>
+            <field name="perm_booking" eval="False"/>
+            <field name="perm_guest" eval="False"/>
+            <field name="perm_housekeeping" eval="False"/>
+            <field name="perm_incident" eval="True"/>
+            <field name="perm_maintenance" eval="True"/>
+            <field name="perm_inventory" eval="False"/>
+            <field name="perm_purchase" eval="False"/>
+            <field name="perm_accounting" eval="False"/>
+            <field name="perm_report_config" eval="False"/>
+        </record>
+
+        <!-- 5. Bộ phận Kho & Mua hàng -->
+        <record id="dept_role_stock" model="hotel.department.role">
+            <field name="sequence">5</field>
+            <field name="name">Bộ phận Kho &amp; Mua hàng</field>
+            <field name="code">stock</field>
+            <field name="group_id" ref="m_hotel_base.group_hotel_stock"/>
+            <field name="color">9</field>
+            <field name="demo_login">bophankho / kho / trieu.nq</field>
+            <field name="branch_policy">Theo kho chi nhánh</field>
+            <field name="allowed_apps">Khách Sạn (M-Hotel), Mua hàng, Tồn kho, Liên hệ (NCC), Thảo luận</field>
+            <field name="allowed_menus_summary">Kho &amp; Vật Tư (Định mức vật tư tiêu hao, Nhật ký xuất vật tư phòng, Danh mục vật tư &amp; Minibar, Mua hàng tiếp tế RFQ/PO, Điều phối Nhập kho WH/IN &amp; Kiểm kê kho).</field>
+            <field name="restricted_summary">Sơ đồ phòng, Đặt phòng, Buồng phòng &amp; Sự cố, Kỹ thuật, Hóa đơn tài chính, Báo cáo doanh thu phòng, Cấu hình.</field>
+            <field name="description">Thiết lập định mức Amenities &amp; Minibar theo hạng phòng, đối soát nhật ký tiêu hao, lập yêu cầu báo giá/đơn mua hàng tiếp tế (RFQ/PO), nhận hàng nhập kho và kiểm kê định kỳ.</field>
+            <field name="perm_room_map" eval="False"/>
+            <field name="perm_booking" eval="False"/>
+            <field name="perm_guest" eval="False"/>
+            <field name="perm_housekeeping" eval="False"/>
+            <field name="perm_incident" eval="False"/>
+            <field name="perm_maintenance" eval="False"/>
+            <field name="perm_inventory" eval="True"/>
+            <field name="perm_purchase" eval="True"/>
+            <field name="perm_accounting" eval="False"/>
+            <field name="perm_report_config" eval="False"/>
+        </record>
+
+        <!-- 6. Bộ phận Tài chính - Kế toán -->
+        <record id="dept_role_accountant" model="hotel.department.role">
+            <field name="sequence">6</field>
+            <field name="name">Bộ phận Tài chính - Kế toán</field>
+            <field name="code">accountant</field>
+            <field name="group_id" ref="m_hotel_base.group_hotel_accountant"/>
+            <field name="color">5</field>
+            <field name="demo_login">bophantaichinhketoan / ketoan / huong.dtm</field>
+            <field name="branch_policy">Liên chi nhánh (Đối soát toàn chuỗi)</field>
+            <field name="allowed_apps">Khách Sạn (M-Hotel), Hóa đơn, Liên hệ, Thảo luận</field>
+            <field name="allowed_menus_summary">Tài Chính &amp; Kế Toán (Hóa đơn khách hàng INV, Công nợ nhà cung cấp BILL, Đối soát chứng từ đặt phòng chỉ đọc), Báo Cáo &amp; Phân Tích (Pivot &amp; Graph công suất/doanh thu).</field>
+            <field name="restricted_summary">Thao tác đặt/nhận/trả phòng, Điều phối buồng phòng, Sự cố &amp; Kỹ thuật, Định mức &amp; Kho vận, Cấu hình &amp; Phân quyền.</field>
+            <field name="description">Hạch toán và đối soát doanh thu lưu trú/dịch vụ, theo dõi tuổi nợ và thanh toán hóa đơn nhà cung cấp, kết xuất báo cáo quản trị công suất và doanh thu đa chi nhánh.</field>
+            <field name="perm_room_map" eval="False"/>
+            <field name="perm_booking" eval="False"/>
+            <field name="perm_guest" eval="False"/>
+            <field name="perm_housekeeping" eval="False"/>
+            <field name="perm_incident" eval="False"/>
+            <field name="perm_maintenance" eval="False"/>
+            <field name="perm_inventory" eval="False"/>
+            <field name="perm_purchase" eval="False"/>
+            <field name="perm_accounting" eval="True"/>
+            <field name="perm_report_config" eval="True"/>
+        </record>
+
+        <!-- Đồng bộ dữ liệu vai trò lưu trữ & đa chi nhánh cho các tài khoản hiện hữu -->
+        <function model="hotel.department.role" name="_sync_initial_rbac_environment"/>
+    </data>
+</odoo>

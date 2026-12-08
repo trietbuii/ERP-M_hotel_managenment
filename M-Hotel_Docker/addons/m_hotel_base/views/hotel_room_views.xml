@@ -46,7 +46,7 @@
                             </div>
                             <div class="o_kanban_record_bottom mt-2 pt-1 border-top d-flex justify-content-between align-items-center">
                                 <span class="small text-muted"><field name="floor"/></span>
-                                <div class="btn-group btn-group-sm">
+                                <div class="btn-group btn-group-sm" groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_manager">
                                     <button t-if="record.status.raw_value != 'available'" name="action_set_available" type="object" class="btn btn-outline-success btn-sm py-0 px-1" title="Chuyển sang Sẵn sàng">
                                         <i class="fa fa-check"/>
                                     </button>
@@ -97,26 +97,35 @@
         <field name="arch" type="xml">
             <form string="Phòng Khách Sạn">
                 <header>
-                    <button name="action_set_available" string="Sẵn Sàng Đón Khách" type="object" class="btn-primary" invisible="status == 'available'"/>
-                    <button name="action_set_cleaning" string="Cần Dọn Buồng" type="object" class="btn-info" invisible="status == 'cleaning'"/>
-                    <button name="action_set_maintenance" string="Báo Bảo Trì" type="object" invisible="status == 'maintenance'"/>
-                    <button name="action_set_out_of_service" string="Khóa Phòng" type="object" invisible="status == 'out_of_service'"/>
+                    <field name="can_edit_master" invisible="1"/>
+                    <button name="action_set_available" string="Sẵn Sàng Đón Khách" type="object" class="btn-primary"
+                            invisible="status == 'available'"
+                            groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_set_cleaning" string="Cần Dọn Buồng" type="object" class="btn-info"
+                            invisible="status == 'cleaning'"
+                            groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_set_maintenance" string="Báo Bảo Trì" type="object"
+                            invisible="status == 'maintenance'"
+                            groups="m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_set_out_of_service" string="Khóa Phòng" type="object"
+                            invisible="status == 'out_of_service'"
+                            groups="m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager"/>
                     <field name="status" widget="statusbar" statusbar_visible="available,reserved,occupied,cleaning"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
                         <label for="name" class="oe_edit_only" string="Số phòng"/>
-                        <h1><field name="name" placeholder="VD: P.101"/></h1>
+                        <h1><field name="name" placeholder="VD: P.101" readonly="not can_edit_master"/></h1>
                     </div>
                     <group>
                         <group string="Vị trí &amp; Hạng phòng">
-                            <field name="room_type_id"/>
-                            <field name="floor"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="room_type_id" readonly="not can_edit_master"/>
+                            <field name="floor" readonly="not can_edit_master"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="not can_edit_master"/>
                         </group>
                         <group string="Giá phòng &amp; Khách hiện tại">
-                            <field name="price_night" options="{'digits': [16, 0]}"/>
-                            <field name="price_hour" options="{'digits': [16, 0]}"/>
+                            <field name="price_night" options="{'digits': [16, 0]}" readonly="not can_edit_master"/>
+                            <field name="price_hour" options="{'digits': [16, 0]}" readonly="not can_edit_master"/>
                             <field name="current_guest" readonly="1"/>
                         </group>
                     </group>

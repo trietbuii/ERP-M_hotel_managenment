@@ -27,6 +27,8 @@ M-Hotel Core (m_hotel_base):
         'views/res_partner_views.xml',
         'views/product_template_views.xml',
         'views/menu_views.xml',
+        'views/hotel_rbac_views.xml',
+        'data/rbac_role_data.xml',
         'data/demo_data.xml',
     ],
     'demo': [

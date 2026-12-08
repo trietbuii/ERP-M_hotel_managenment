@@ -71,7 +71,7 @@ docker compose ps
 - **Ứng dụng Web ERP:** [http://localhost:8069](http://localhost:8069)
 - **Quản lý Database:** [http://localhost:8069/web/database/manager](http://localhost:8069/web/database/manager)
 - **Tên cơ sở dữ liệu (Database):** `mhotel_dev`
-- **Tài khoản Quản trị / Ban Giám Đốc:** `admin` / `admin` *(hoặc `bangiamdoc` / `admin`)*
+- **Tài khoản Quản trị / Ban Giám Đốc:** `admin` / `admin` *(hoặc `bangiamdoc` / `bangiamdoc`)*
 
 ---
 

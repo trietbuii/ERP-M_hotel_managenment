@@ -9,10 +9,11 @@
                 <field name="maintenance_request_id" invisible="1"/>
                 <button name="action_create_maintenance_request" string="Tạo Yêu Cầu Sửa Chữa (Kỹ Thuật)"
                         type="object" class="btn-warning"
-                        invisible="maintenance_request_id or state not in ('reported', 'in_progress')"/>
+                        invisible="maintenance_request_id or state not in ('reported', 'in_progress')"
+                        groups="m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager"/>
             </xpath>
             <xpath expr="//field[@name='block_room']" position="after">
-                <field name="maintenance_request_id" readonly="1" invisible="not maintenance_request_id"/>
+                <field name="maintenance_request_id" readonly="1" invisible="not maintenance_request_id" options="{'no_open': True}"/>
             </xpath>
         </field>
     </record>

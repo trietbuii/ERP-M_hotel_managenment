@@ -16,17 +16,17 @@
         <record id="folio_line_sample_1" model="hotel.booking.line">
             <field name="booking_id" ref="booking_sample_1"/>
             <field name="product_id" ref="m_hotel_base.product_laundry"/>
-            <field name="name">Dịch vụ giặt ủi quần áo</field>
+            <field name="name">Giặt ủi quần áo (theo kg)</field>
             <field name="quantity">2</field>
-            <field name="price_unit">50000</field>
+            <field name="price_unit">30000</field>
         </record>
 
         <record id="folio_line_sample_2" model="hotel.booking.line">
             <field name="booking_id" ref="booking_sample_1"/>
             <field name="product_id" ref="m_hotel_base.product_lavie"/>
-            <field name="name">Nước khoáng đóng chai 500ml</field>
+            <field name="name">Nước suối Lavie 500ml</field>
             <field name="quantity">2</field>
-            <field name="price_unit">15000</field>
+            <field name="price_unit">10000</field>
         </record>
 
         <!-- Đơn 2: Đã xác nhận giữ phòng P.203 (Phòng đôi) Cơ sở 1 Gia Lai -->

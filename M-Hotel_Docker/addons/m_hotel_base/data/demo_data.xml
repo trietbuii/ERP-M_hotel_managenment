@@ -184,7 +184,7 @@
             <field name="email">bich.tran@email.vn</field>
             <field name="id_card_number">077196005678</field>
             <field name="gender">female</field>
-            <field name="hotel_guest_type">regular</field>
+            <field name="hotel_guest_type">standard</field>
         </record>
 
         <record id="partner_guest_3" model="res.partner">
@@ -193,50 +193,50 @@
             <field name="email">nam.le@email.vn</field>
             <field name="id_card_number">001099009876</field>
             <field name="gender">male</field>
-            <field name="hotel_guest_type">regular</field>
+            <field name="hotel_guest_type">standard</field>
         </record>
 
-        <!-- 6. Dịch Vụ & Hàng Tiêu Dùng Phổ Biến -->
+        <!-- 6. Dịch Vụ & Hàng Tiêu Dùng Phổ Biến (Quy mô Khách sạn Gia Lai vừa & nhỏ) -->
         <record id="product_laundry" model="product.product">
-            <field name="name">Dịch vụ giặt ủi quần áo</field>
+            <field name="name">Giặt ủi quần áo (theo kg)</field>
             <field name="type">service</field>
-            <field name="lst_price">50000</field>
+            <field name="lst_price">30000</field>
             <field name="is_hotel_service" eval="True"/>
         </record>
 
         <record id="product_breakfast" model="product.product">
-            <field name="name">Suất ăn sáng tại phòng</field>
+            <field name="name">Cà phê phin / Trà nóng (tại quầy lễ tân)</field>
             <field name="type">service</field>
-            <field name="lst_price">40000</field>
+            <field name="lst_price">15000</field>
             <field name="is_hotel_service" eval="True"/>
         </record>
 
         <record id="product_lavie" model="product.product">
-            <field name="name">Nước khoáng đóng chai 500ml</field>
+            <field name="name">Nước suối Lavie 500ml</field>
+            <field name="type">consu</field>
+            <field name="lst_price">10000</field>
+            <field name="is_hotel_minibar" eval="True"/>
+        </record>
+
+        <record id="product_softdrink" model="product.product">
+            <field name="name">Nước ngọt Coca-Cola lon 320ml</field>
             <field name="type">consu</field>
             <field name="lst_price">15000</field>
             <field name="is_hotel_minibar" eval="True"/>
         </record>
 
-        <record id="product_softdrink" model="product.product">
-            <field name="name">Nước ngọt lon các loại</field>
-            <field name="type">consu</field>
-            <field name="lst_price">20000</field>
-            <field name="is_hotel_minibar" eval="True"/>
-        </record>
-
         <record id="product_amenity_toothbrush" model="product.product">
-            <field name="name">Bàn chải và kem đánh răng dùng 1 lần</field>
+            <field name="name">Bộ bàn chải &amp; kem đánh răng dùng 1 lần</field>
             <field name="type">consu</field>
-            <field name="lst_price">0</field>
-            <field name="is_hotel_amenity" eval="True"/>
+            <field name="lst_price">5000</field>
+            <field name="is_hotel_supply" eval="True"/>
         </record>
 
         <record id="product_amenity_shampoo" model="product.product">
-            <field name="name">Gói dầu gội và sữa tắm</field>
+            <field name="name">Gói dầu gội &amp; sữa tắm dùng 1 lần</field>
             <field name="type">consu</field>
-            <field name="lst_price">0</field>
-            <field name="is_hotel_amenity" eval="True"/>
+            <field name="lst_price">5000</field>
+            <field name="is_hotel_supply" eval="True"/>
         </record>
     </data>
 </odoo>

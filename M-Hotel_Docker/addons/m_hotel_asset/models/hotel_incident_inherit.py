@@ -12,7 +12,7 @@ class HotelIncident(models.Model):
         if self.maintenance_request_id:
             return self.action_view_maintenance_request()
 
-        m_request = self.env['maintenance.request'].create({
+        m_request = self.env['maintenance.request'].sudo().create({
             'name': f"[{self.room_id.name}] {self.title}",
             'company_id': self.company_id.id,
             'room_id': self.room_id.id,
@@ -22,7 +22,9 @@ class HotelIncident(models.Model):
         })
         self.maintenance_request_id = m_request.id
         self.state = 'in_progress'
-        return self.action_view_maintenance_request()
+        if self.env.user.has_group('m_hotel_base.group_hotel_maintenance') or self.env.user.has_group('m_hotel_base.group_hotel_manager'):
+            return self.action_view_maintenance_request()
+        return True
 
     def action_view_maintenance_request(self):
         self.ensure_one()

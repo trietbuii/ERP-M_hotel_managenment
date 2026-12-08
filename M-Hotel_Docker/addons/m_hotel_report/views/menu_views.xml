@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Menu Tài Chính & Kế Toán -->
+    <record id="action_hotel_booking_audit" model="ir.actions.act_window">
+        <field name="name">Đối Soát Chứng Từ Đặt Phòng</field>
+        <field name="res_model">hotel.booking</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'not in', ('draft', 'cancel'))]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+
+    <menuitem id="menu_hotel_finance_parent"
+              name="Tài Chính &amp; Kế Toán"
+              parent="m_hotel_base.menu_hotel_root"
+              sequence="80"
+              groups="m_hotel_base.group_hotel_accountant,m_hotel_base.group_hotel_manager"/>
+
+    <menuitem id="menu_hotel_finance_customer_invoices"
+              name="Hóa Đơn Khách Hàng (Doanh Thu)"
+              parent="menu_hotel_finance_parent"
+              action="account.action_move_out_invoice_type"
+              sequence="1"/>
+
+    <menuitem id="menu_hotel_finance_vendor_bills"
+              name="Công Nợ Nhà Cung Cấp (Mua Hàng)"
+              parent="menu_hotel_finance_parent"
+              action="account.action_move_in_invoice_type"
+              sequence="2"/>
+
+    <menuitem id="menu_hotel_finance_booking_audit"
+              name="Đối Soát Đơn Đặt Phòng"
+              parent="menu_hotel_finance_parent"
+              action="action_hotel_booking_audit"
+              sequence="3"/>
+
+    <!-- Menu Báo Cáo & Phân Tích -->
     <menuitem id="menu_hotel_report_parent"
               name="Báo Cáo &amp; Phân Tích"
               parent="m_hotel_base.menu_hotel_root"
