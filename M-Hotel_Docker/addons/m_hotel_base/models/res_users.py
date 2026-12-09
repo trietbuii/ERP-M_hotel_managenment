@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
+import re
+from datetime import timedelta
 from odoo import models, fields, api, _
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, AccessDenied
 
 HOTEL_ROLE_SELECTION = [
     ('manager', 'Ban Giám Đốc (Toàn quyền)'),
@@ -74,8 +76,133 @@ class ResUsers(models.Model):
     hotel_temp_password = fields.Char(
         string='Mật khẩu khởi tạo / đặt lại',
         copy=False,
-        help='Nhập mật khẩu mới và bấm Cập Nhật Mật Khẩu (hoặc lưu khi tạo tài khoản mới).',
+        help='Nhập mật khẩu mạnh (>= 8 ký tự, gồm chữ hoa, chữ thường, số & ký tự đặc biệt) và bấm Cập Nhật Mật Khẩu Ngay.',
     )
+    hotel_password_changed_at = fields.Datetime(
+        string='Đổi mật khẩu gần nhất',
+        readonly=True,
+        copy=False,
+    )
+    hotel_password_next_change = fields.Date(
+        string='Hạn đổi mật khẩu (90 ngày)',
+        compute='_compute_hotel_password_policy_dates',
+    )
+    hotel_password_expired = fields.Boolean(
+        string='Quá hạn 90 ngày',
+        compute='_compute_hotel_password_policy_dates',
+    )
+    hotel_password_history_ids = fields.One2many(
+        'hotel.user.password.history',
+        'user_id',
+        string='Lịch sử mật khẩu đã dùng',
+        readonly=True,
+    )
+
+    @api.depends('hotel_password_changed_at')
+    def _compute_hotel_password_policy_dates(self):
+        today = fields.Date.today()
+        for user in self:
+            if user.hotel_password_changed_at:
+                due_date = user.hotel_password_changed_at.date() + timedelta(days=90)
+                user.hotel_password_next_change = due_date
+                user.hotel_password_expired = today > due_date
+            else:
+                user.hotel_password_next_change = False
+                user.hotel_password_expired = False
+
+    def _check_password_policy(self, passwords):
+        super()._check_password_policy(passwords)
+        if self.env.context.get('skip_hotel_password_policy'):
+            return
+        ctx = self._crypt_context()
+        for idx, password in enumerate(passwords):
+            if not password:
+                continue
+            has_upper = bool(re.search(r'[A-Z]', password))
+            has_lower = bool(re.search(r'[a-z]', password))
+            has_digit = bool(re.search(r'[0-9]', password))
+            has_special = bool(re.search(r'[^A-Za-z0-9\s]', password))
+            if not (has_upper and has_lower and has_digit and has_special):
+                raise UserError(_(
+                    "Mật khẩu chưa đạt chuẩn bảo mật M-Hotel! Yêu cầu:\n"
+                    "- Độ dài tối thiểu 8 ký tự\n"
+                    "- Bao gồm ít nhất 1 chữ hoa (A-Z), 1 chữ thường (a-z), 1 chữ số (0-9) và 1 ký tự đặc biệt (@, #, $, *, !...)."
+                ))
+            target_user = self[idx] if idx < len(self) else False
+            if target_user and target_user.id and 'hotel.user.password.history' in self.env:
+                recent_hashes = self.env['hotel.user.password.history'].sudo().search([
+                    ('user_id', '=', target_user.id),
+                ], order='id desc', limit=3)
+                for hist in recent_hashes:
+                    if hist.password_hash and ctx.verify(password, hist.password_hash):
+                        raise UserError(_("Mật khẩu mới không được trùng lặp với 3 mật khẩu đã sử dụng gần nhất!"))
+
+    def _set_password(self):
+        plain_passwords = list(self.mapped('password'))
+        super()._set_password()
+        if not self.env.context.get('skip_hotel_password_policy') and 'hotel.user.password.history' in self.env:
+            History = self.env['hotel.user.password.history'].sudo()
+            now_dt = fields.Datetime.now()
+            for user, plain_pw in zip(self, plain_passwords):
+                if not plain_pw or not user.id:
+                    continue
+                self.env.cr.execute(
+                    "UPDATE res_users SET hotel_password_changed_at = %s WHERE id = %s",
+                    (now_dt, user.id),
+                )
+                user.invalidate_recordset(['hotel_password_changed_at'])
+                # Lấy hash đã băm PBKDF2-SHA512 để lưu đối chiếu chống trùng
+                self.env.cr.execute("SELECT password FROM res_users WHERE id = %s", (user.id,))
+                row = self.env.cr.fetchone()
+                pw_hash = row[0] if row else False
+                if pw_hash:
+                    History.create({'user_id': user.id, 'password_hash': pw_hash})
+                    old_entries = History.search([('user_id', '=', user.id)], order='id desc', offset=3)
+                    if old_entries:
+                        old_entries.unlink()
+                if 'hotel.audit.log' in self.env and not self.env.context.get('install_mode'):
+                    self.env['hotel.audit.log'].log_event(
+                        action_type='password_change',
+                        severity='warning',
+                        target_model='res.users',
+                        target_res_id=user.id,
+                        target_name=user.login,
+                        summary=_("Cập nhật / Đặt lại mật khẩu cho tài khoản %s") % user.login,
+                    )
+
+    def _login(self, credential, user_agent_env):
+        login_name = credential.get('login') if isinstance(credential, dict) else ''
+        try:
+            auth_info = super()._login(credential, user_agent_env)
+        except AccessDenied:
+            if 'hotel.audit.log' in self.env:
+                self.env['hotel.audit.log'].log_event(
+                    action_type='login_fail',
+                    severity='warning',
+                    target_model='res.users',
+                    target_name=login_name or 'unknown',
+                    user_login=login_name or 'unknown',
+                    summary=_("Đăng nhập thất bại cho tài khoản '%s'") % (login_name or 'unknown'),
+                    separate_cursor=True,
+                )
+            raise
+
+        if 'hotel.audit.log' in self.env and auth_info and auth_info.get('uid'):
+            logged_user = self.sudo().browse(auth_info['uid'])
+            if logged_user.exists() and not logged_user.share:
+                self.env['hotel.audit.log'].log_event(
+                    action_type='login_success',
+                    severity='info',
+                    target_model='res.users',
+                    target_res_id=logged_user.id,
+                    target_name=logged_user.login,
+                    user=logged_user,
+                    user_login=logged_user.login,
+                    company=logged_user.company_id,
+                    summary=_("Đăng nhập thành công vào hệ thống (%s)") % (auth_info.get('auth_method') or 'password'),
+                    separate_cursor=True,
+                )
+        return auth_info
 
     @api.depends('group_ids')
     def _compute_hotel_role(self):
@@ -168,7 +295,8 @@ class ResUsers(models.Model):
             if temp_pw and not vals.get('password'):
                 vals['password'] = temp_pw
             elif from_rbac_ui and not vals.get('password'):
-                vals['password'] = vals.get('login') or 'admin'
+                base_login = re.sub(r'[^A-Za-z0-9]', '', vals.get('login') or 'User') or 'User'
+                vals['password'] = f"{base_login[:1].upper()}{base_login[1:] or 'hotel'}@2026"
         users = super().create(vals_list)
         for user, vals in zip(users, vals_list):
             if vals.get('hotel_role'):
@@ -179,35 +307,76 @@ class ResUsers(models.Model):
         temp_pw = vals.pop('hotel_temp_password', False)
         if temp_pw and not vals.get('password'):
             vals['password'] = temp_pw
-        return super().write(vals)
+        old_roles = {u.id: u.hotel_role for u in self} if 'hotel_role' in vals else {}
+        res = super().write(vals)
+        if old_roles and not self.env.su and 'hotel.audit.log' in self.env:
+            for user in self:
+                prev_role = old_roles.get(user.id)
+                if prev_role != user.hotel_role:
+                    self.env['hotel.audit.log'].log_event(
+                        action_type='rbac_change',
+                        severity='warning',
+                        target_model='res.users',
+                        target_res_id=user.id,
+                        target_name=user.login,
+                        summary=_("Thay đổi vai trò bộ phận RBAC cho tài khoản %s") % user.login,
+                        old_value=str(prev_role or 'Chưa phân bộ phận'),
+                        new_value=str(user.hotel_role or 'Chưa phân bộ phận'),
+                    )
+        return res
 
     def action_grant_all_branches(self):
         """Cấp quyền làm việc và chuyển đổi trên toàn bộ các chi nhánh khách sạn."""
         all_companies = self.env['res.company'].sudo().search([])
         group_multi = self.env.ref('base.group_multi_company', raise_if_not_found=False)
         for user in self:
+            old_scope = user.hotel_branch_scope
             vals = {'company_ids': [(6, 0, all_companies.ids)]}
             if group_multi:
                 vals['group_ids'] = [(4, group_multi.id)]
             user.with_context(skip_hotel_role_inverse=True).write(vals)
+            if 'hotel.audit.log' in self.env:
+                self.env['hotel.audit.log'].log_event(
+                    action_type='rbac_change',
+                    severity='warning',
+                    target_model='res.users',
+                    target_res_id=user.id,
+                    target_name=user.login,
+                    summary=_("Cấp quyền liên chi nhánh (Gia Lai & Vũng Tàu) cho %s") % user.login,
+                    old_value=old_scope,
+                    new_value='multi',
+                )
 
     def action_restrict_primary_branch(self):
         """Cô lập tài khoản chỉ thao tác dữ liệu tại chi nhánh làm việc chính (company_id)."""
         group_multi = self.env.ref('base.group_multi_company', raise_if_not_found=False)
         for user in self:
+            old_scope = user.hotel_branch_scope
             vals = {'company_ids': [(6, 0, [user.company_id.id])]}
             if group_multi and user.hotel_role not in ('manager', 'accountant'):
                 vals['group_ids'] = [(3, group_multi.id)]
             user.with_context(skip_hotel_role_inverse=True).write(vals)
+            if 'hotel.audit.log' in self.env:
+                self.env['hotel.audit.log'].log_event(
+                    action_type='rbac_change',
+                    severity='info',
+                    target_model='res.users',
+                    target_res_id=user.id,
+                    target_name=user.login,
+                    summary=_("Cô lập về 1 chi nhánh chính cho %s") % user.login,
+                    old_value=old_scope,
+                    new_value='single',
+                )
 
     def action_apply_hotel_password(self):
         self.ensure_one()
-        if not self.hotel_temp_password:
+        if self.hotel_temp_password:
+            self.write({
+                'password': self.hotel_temp_password,
+                'hotel_temp_password': False,
+            })
+        elif not (self.hotel_password_changed_at and (fields.Datetime.now() - self.hotel_password_changed_at).total_seconds() <= 5):
             raise UserError(_("Vui lòng nhập mật khẩu mới vào ô 'Mật khẩu khởi tạo / đặt lại' trước khi bấm cập nhật!"))
-        self.write({
-            'password': self.hotel_temp_password,
-            'hotel_temp_password': False,
-        })
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',

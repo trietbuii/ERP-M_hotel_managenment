@@ -175,7 +175,7 @@
                         </page>
 
                         <page string="Menu Giao Diện Được Cấp" name="menus">
-                            <field name="menu_access_ids" readonly="1">
+                            <field name="menu_access_ids">
                                 <list string="Menu Odoo Được Phép Hiển Thị">
                                     <field name="complete_name" string="Đường dẫn Menu đầy đủ"/>
                                     <field name="sequence"/>
@@ -184,7 +184,7 @@
                         </page>
 
                         <page string="Quyền Dữ Liệu CRUD (ACL)" name="acls">
-                            <field name="model_access_ids" readonly="1">
+                            <field name="model_access_ids">
                                 <list string="Danh Sách Quyền Truy Cập Bảng Dữ Liệu (ir.model.access)">
                                     <field name="name" string="Mã quy tắc"/>
                                     <field name="model_id" string="Đối tượng dữ liệu (Model)"/>
@@ -339,9 +339,12 @@
                         <field name="hotel_access_summary" readonly="1"/>
                     </group>
 
-                    <group string="4. Cấp Mới / Đặt Lại Mật Khẩu Đăng Nhập">
+                    <group string="4. Chính Sách Mật Khẩu (≥ 8 ký tự, chữ hoa/số/đặc biệt, chu kỳ 90 ngày)">
                         <group>
-                            <field name="hotel_temp_password" password="True" placeholder="Nhập mật khẩu mới (để trống khi tạo mới sẽ lấy trùng tên đăng nhập)"/>
+                            <field name="hotel_temp_password" password="True" placeholder="VD: MHotel@2026 (để trống khi tạo mới sẽ sinh tự động)"/>
+                            <field name="hotel_password_changed_at"/>
+                            <field name="hotel_password_next_change"/>
+                            <field name="hotel_password_expired" widget="boolean"/>
                         </group>
                         <group>
                             <button name="action_apply_hotel_password" string="Cập Nhật Mật Khẩu Ngay"

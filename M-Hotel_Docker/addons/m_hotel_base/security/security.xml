@@ -13,6 +13,8 @@
             <field name="name">Nhân viên Buồng phòng</field>
             <field name="privilege_id" ref="privilege_hotel_management"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="lock_timeout_inactivity">60</field>
+            <field name="lock_timeout">480</field>
         </record>
 
         <!-- 2. Nhóm Lễ tân -->
@@ -20,6 +22,8 @@
             <field name="name">Nhân viên Lễ tân</field>
             <field name="privilege_id" ref="privilege_hotel_management"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('account.group_account_invoice'))]"/>
+            <field name="lock_timeout_inactivity">30</field>
+            <field name="lock_timeout">480</field>
         </record>
 
         <!-- 3. Nhóm Kỹ thuật / Bảo trì -->
@@ -27,6 +31,8 @@
             <field name="name">Nhân viên Kỹ thuật &amp; Bảo trì</field>
             <field name="privilege_id" ref="privilege_hotel_management"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="lock_timeout_inactivity">60</field>
+            <field name="lock_timeout">480</field>
         </record>
 
         <!-- 4. Nhóm Kho -->
@@ -34,6 +40,8 @@
             <field name="name">Thủ kho Vật tư Khách sạn</field>
             <field name="privilege_id" ref="privilege_hotel_management"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('stock.group_stock_user')), (4, ref('purchase.group_purchase_user'))]"/>
+            <field name="lock_timeout_inactivity">60</field>
+            <field name="lock_timeout">480</field>
         </record>
 
         <!-- 5. Nhóm Tài chính - Kế toán -->
@@ -41,12 +49,16 @@
             <field name="name">Nhân viên Tài chính - Kế toán</field>
             <field name="privilege_id" ref="privilege_hotel_management"/>
             <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('account.group_account_invoice')), (4, ref('base.group_multi_company'))]"/>
+            <field name="lock_timeout_inactivity">30</field>
+            <field name="lock_timeout">480</field>
         </record>
 
         <!-- 6. Nhóm Quản lý Khách sạn / Giám đốc -->
         <record id="group_hotel_manager" model="res.groups">
             <field name="name">Quản lý / Giám đốc Khách sạn</field>
             <field name="privilege_id" ref="privilege_hotel_management"/>
+            <field name="lock_timeout_inactivity">30</field>
+            <field name="lock_timeout">480</field>
             <field name="implied_ids" eval="[
                 (4, ref('group_hotel_housekeeping')),
                 (4, ref('group_hotel_receptionist')),

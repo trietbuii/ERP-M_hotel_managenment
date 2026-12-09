@@ -76,3 +76,70 @@ class TestHotelRbacUI(TransactionCase):
         hk_user.action_restrict_primary_branch()
         self.assertEqual(hk_user.hotel_branch_scope, 'single')
         self.assertEqual(len(hk_user.company_ids), 1)
+
+    def test_04_password_policy_complexity_history_and_timeout(self):
+        """TC04: Ép mật khẩu phức tạp >= 8 ký tự, chống trùng 3 mật khẩu cũ & cấu hình auth_timeout"""
+        user = self.Users.with_context(from_hotel_rbac_ui=True).create({
+            'name': 'Nhân Sự Test Mật Khẩu',
+            'login': 'test_pw_policy_user',
+            'hotel_role': 'receptionist',
+        })
+        self.assertTrue(user.hotel_password_changed_at)
+        self.assertTrue(user.hotel_password_next_change)
+        self.assertFalse(user.hotel_password_expired)
+
+        # Kiểm tra cấu hình auth_timeout trên nhóm Lễ tân & Ban Giám Đốc
+        recep_grp = self.env.ref('m_hotel_base.group_hotel_receptionist')
+        mgr_grp = self.env.ref('m_hotel_base.group_hotel_manager')
+        self.assertEqual(recep_grp.lock_timeout_inactivity, 30)
+        self.assertEqual(recep_grp.lock_timeout, 480)
+        self.assertEqual(mgr_grp.lock_timeout_inactivity, 30)
+
+        # Chặn mật khẩu ngắn hoặc thiếu ký tự hoa/số/đặc biệt
+        for weak_pw in ['123456', 'abcdefgh', 'Abcdefgh', 'Abcdef12']:
+            with self.assertRaises(UserError):
+                user.write({'hotel_temp_password': weak_pw})
+
+        # Đổi 3 lần mật khẩu mạnh hợp lệ
+        for pw in ['Hotel@2026a', 'Hotel@2026b', 'Hotel@2026c']:
+            user.write({'hotel_temp_password': pw})
+        self.assertEqual(len(user.hotel_password_history_ids), 3)
+
+        # Thử đặt lại mật khẩu trùng 1 trong 3 mật khẩu gần nhất -> phải chặn
+        with self.assertRaises(UserError):
+            user.write({'hotel_temp_password': 'Hotel@2026a'})
+
+    def test_05_immutable_audit_log_and_sensitive_read(self):
+        """TC05: Audit Log ghi vết đổi RBAC, xem CCCD, xuất dữ liệu & bất biến không cho sửa/xóa"""
+        manager = self.env.ref('m_hotel_base.group_hotel_manager').user_ids.filtered(lambda u: u.id != 1)[:1]
+        recep_user = self.Users.with_context(from_hotel_rbac_ui=True).create({
+            'name': 'Lễ Tân Test Audit',
+            'login': 'test_audit_recep',
+            'hotel_role': 'receptionist',
+        })
+        Audit = self.env['hotel.audit.log']
+
+        # 1. Manager đổi vai trò nhân sự -> phải sinh log rbac_change
+        recep_user.with_user(manager).write({'hotel_role': 'accountant'})
+        rbac_logs = Audit.search([('action_type', '=', 'rbac_change'), ('target_name', '=', 'test_audit_recep')])
+        self.assertTrue(rbac_logs)
+
+        # 2. Lễ tân mở hồ sơ khách có CCCD -> phải sinh log sensitive_read
+        guest = self.env['res.partner'].create({
+            'name': 'Khách VIP CCCD Audit',
+            'id_card_number': '064099001234',
+        })
+        recep_user.with_user(manager).write({'hotel_role': 'receptionist'})
+        guest.with_user(recep_user).read(['name', 'id_card_number'])
+        read_logs = Audit.search([
+            ('action_type', '=', 'sensitive_read'),
+            ('target_model', '=', 'res.partner'),
+            ('target_res_id', '=', guest.id),
+        ])
+        self.assertTrue(read_logs)
+
+        # 3. Kiểm tra tính bất biến: không được sửa hoặc xóa bản ghi Audit Log
+        with self.assertRaises(UserError):
+            read_logs[0].with_user(manager).write({'summary': 'Sửa dấu vết'})
+        with self.assertRaises(UserError):
+            read_logs[0].with_user(manager).unlink()

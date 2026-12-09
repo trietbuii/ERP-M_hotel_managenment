@@ -11,6 +11,9 @@ __pycache__/
 # Docker persistent data volumes & local secrets
 M-Hotel_Docker/db-data/
 M-Hotel_Docker/odoo-data/
+M-Hotel_Docker/backups/
+M-Hotel_Docker/config/ssl/*.key
+M-Hotel_Docker/config/ssl/*.crt
 M-Hotel_Docker/.env
 db-data/
 odoo-data/

@@ -39,4 +39,6 @@
               action="m_hotel_housekeeping.action_hotel_incident"
               sequence="3"
               groups="m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager"/>
+
+    <function model="hotel.incident" name="_ensure_maintenance_vi_translations"/>
 </odoo>

@@ -57,9 +57,40 @@ class HotelRoom(models.Model):
 
     def write(self, vals):
         master_fields = {'name', 'room_type_id', 'floor', 'company_id', 'price_night', 'price_hour'}
-        if (master_fields & set(vals.keys())) and not self.env.su and not self.env.user.has_group('m_hotel_base.group_hotel_manager'):
+        touched_master = master_fields & set(vals.keys())
+        if touched_master and not self.env.su and not self.env.user.has_group('m_hotel_base.group_hotel_manager'):
+            if 'hotel.audit.log' in self.env:
+                self.env['hotel.audit.log'].log_event(
+                    action_type='security_block',
+                    severity='critical',
+                    target_model='hotel.room',
+                    target_res_id=self[:1].id if self else False,
+                    target_name=", ".join(self.mapped('name')),
+                    summary=_("Chặn thao tác sửa thông số gốc / giá phòng trái phép (%s)") % ", ".join(sorted(touched_master)),
+                    new_value=str({k: vals[k] for k in sorted(touched_master)}),
+                    company=self[:1].company_id if self else False,
+                    separate_cursor=True,
+                )
             raise UserError(_("Chỉ Ban Giám Đốc / Quản lý khách sạn mới có quyền thay đổi cấu hình gốc và đơn giá niêm yết của phòng!"))
-        return super().write(vals)
+
+        old_statuses = {rec.id: rec.status for rec in self} if 'status' in vals else {}
+        res = super().write(vals)
+        if old_statuses and not self.env.su and 'hotel.audit.log' in self.env:
+            for rec in self:
+                prev = old_statuses.get(rec.id)
+                if prev and prev != rec.status:
+                    self.env['hotel.audit.log'].log_event(
+                        action_type='record_write',
+                        severity='info',
+                        target_model='hotel.room',
+                        target_res_id=rec.id,
+                        target_name=rec.name,
+                        summary=_("Đổi trạng thái phòng %s") % rec.name,
+                        old_value=prev,
+                        new_value=rec.status,
+                        company=rec.company_id,
+                    )
+        return res
 
     def action_set_available(self):
         self.write({'status': 'available', 'current_guest': False})
