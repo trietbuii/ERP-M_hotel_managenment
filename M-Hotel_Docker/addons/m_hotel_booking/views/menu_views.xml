@@ -12,9 +12,31 @@
               action="action_hotel_room_search_wizard"
               sequence="1"/>
 
+    <record id="action_hotel_frontdesk_services" model="ir.actions.act_window">
+        <field name="name">Danh Mục Dịch Vụ &amp; Đồ Minibar</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">['|', ('is_hotel_service', '=', True), ('is_hotel_minibar', '=', True)]</field>
+        <field name="context">{'default_is_hotel_service': True}</field>
+    </record>
+
     <menuitem id="menu_hotel_booking_all"
               name="Danh Sách Đặt Phòng"
               parent="menu_hotel_booking_parent"
               action="action_hotel_booking"
               sequence="2"/>
+
+    <menuitem id="menu_hotel_booking_invoices"
+              name="Hóa Đơn Thu Tiền Khách"
+              parent="menu_hotel_booking_parent"
+              action="account.action_move_out_invoice_type"
+              sequence="3"
+              groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
+
+    <menuitem id="menu_hotel_frontdesk_services"
+              name="Bảng Giá Dịch Vụ &amp; Minibar"
+              parent="menu_hotel_booking_parent"
+              action="action_hotel_frontdesk_services"
+              sequence="4"
+              groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
 </odoo>

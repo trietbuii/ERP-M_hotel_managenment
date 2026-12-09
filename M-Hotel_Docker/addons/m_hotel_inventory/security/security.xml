@@ -6,5 +6,11 @@
             <field name="model_id" ref="model_hotel_supply_norm"/>
             <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
         </record>
+
+        <record id="hotel_task_supply_consumed_comp_rule" model="ir.rule">
+            <field name="name">Nhật ký xuất vật tư theo chi nhánh</field>
+            <field name="model_id" ref="model_hotel_task_supply_consumed"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
     </data>
 </odoo>

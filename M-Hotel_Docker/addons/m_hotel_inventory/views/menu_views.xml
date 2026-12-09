@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="action_hotel_stock_products" model="ir.actions.act_window">
+        <field name="name">Danh Mục Vật Tư Buồng Phòng &amp; Minibar</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">['|', ('is_hotel_supply', '=', True), ('is_hotel_minibar', '=', True)]</field>
+        <field name="context">{'default_is_hotel_supply': True}</field>
+    </record>
+
     <menuitem id="menu_hotel_supply_parent"
               name="Kho &amp; Vật Tư"
               parent="m_hotel_base.menu_hotel_root"
@@ -11,5 +19,33 @@
               parent="menu_hotel_supply_parent"
               action="action_hotel_supply_norm"
               sequence="10"
+              groups="m_hotel_base.group_hotel_stock,m_hotel_base.group_hotel_manager"/>
+
+    <menuitem id="menu_hotel_supply_consumed_log"
+              name="Nhật Ký Xuất Vật Tư Phòng"
+              parent="menu_hotel_supply_parent"
+              action="action_hotel_task_supply_consumed"
+              sequence="20"
+              groups="m_hotel_base.group_hotel_stock,m_hotel_base.group_hotel_manager"/>
+
+    <menuitem id="menu_hotel_supply_products"
+              name="Danh Mục Vật Tư &amp; Minibar"
+              parent="menu_hotel_supply_parent"
+              action="action_hotel_stock_products"
+              sequence="30"
+              groups="m_hotel_base.group_hotel_stock,m_hotel_base.group_hotel_manager"/>
+
+    <menuitem id="menu_hotel_supply_purchase"
+              name="Mua Hàng Tiếp Tế (RFQ / PO)"
+              parent="menu_hotel_supply_parent"
+              action="purchase.purchase_rfq"
+              sequence="40"
+              groups="m_hotel_base.group_hotel_stock,m_hotel_base.group_hotel_manager"/>
+
+    <menuitem id="menu_hotel_supply_warehouse"
+              name="Điều Phối Nhập Xuất Kho"
+              parent="menu_hotel_supply_parent"
+              action="stock.stock_picking_type_action"
+              sequence="50"
               groups="m_hotel_base.group_hotel_stock,m_hotel_base.group_hotel_manager"/>
 </odoo>

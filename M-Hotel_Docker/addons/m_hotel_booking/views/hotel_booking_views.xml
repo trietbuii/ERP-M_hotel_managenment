@@ -58,11 +58,21 @@
             <form string="Phiếu Đặt Phòng">
                 <header>
                     <field name="invoice_id" invisible="1"/>
-                    <button name="action_confirm" string="Xác Nhận Giữ Phòng" type="object" class="btn-primary" invisible="state != 'draft'"/>
-                    <button name="action_check_in" string="Nhận Phòng" type="object" class="btn-success" invisible="state != 'confirmed'"/>
-                    <button name="action_check_out" string="Trả Phòng" type="object" class="btn-warning" invisible="state != 'check_in'"/>
-                    <button name="action_create_invoice" string="Tạo Hóa Đơn Khách Hàng" type="object" class="btn-info" invisible="state not in ('check_out', 'check_in') or invoice_id"/>
-                    <button name="action_cancel" string="Hủy Đặt Phòng" type="object" invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_confirm" string="Xác Nhận Giữ Phòng" type="object" class="btn-primary"
+                            invisible="state != 'draft'"
+                            groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_check_in" string="Nhận Phòng" type="object" class="btn-success"
+                            invisible="state != 'confirmed'"
+                            groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_check_out" string="Trả Phòng" type="object" class="btn-warning"
+                            invisible="state != 'check_in'"
+                            groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_create_invoice" string="Tạo Hóa Đơn Khách Hàng" type="object" class="btn-info"
+                            invisible="state != 'check_out' or invoice_id"
+                            groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
+                    <button name="action_cancel" string="Hủy Đặt Phòng" type="object"
+                            invisible="state not in ('draft', 'confirmed')"
+                            groups="m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_manager"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,check_in,check_out,invoiced"/>
                 </header>
                 <sheet>

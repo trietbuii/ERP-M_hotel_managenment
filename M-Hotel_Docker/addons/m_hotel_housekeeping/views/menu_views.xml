@@ -4,7 +4,7 @@
               name="Buồng Phòng &amp; Sự Cố"
               parent="m_hotel_base.menu_hotel_root"
               sequence="30"
-              groups="m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager"/>
+              groups="m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_manager"/>
 
     <menuitem id="menu_hotel_housekeeping_task"
               name="Bảng Nhiệm Vụ Dọn Phòng"
@@ -18,5 +18,21 @@
               parent="menu_hotel_housekeeping_parent"
               action="action_hotel_incident"
               sequence="2"
-              groups="m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_receptionist,m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager"/>
+              groups="m_hotel_base.group_hotel_housekeeping,m_hotel_base.group_hotel_manager"/>
+
+    <record id="menu_hotel_housekeeping_parent" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('m_hotel_base.group_hotel_housekeeping'), ref('m_hotel_base.group_hotel_manager')])]"/>
+    </record>
+
+    <record id="menu_hotel_incident" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('m_hotel_base.group_hotel_housekeeping'), ref('m_hotel_base.group_hotel_manager')])]"/>
+    </record>
+
+    <!-- Lối tắt Báo cáo sự cố ngay trong phân hệ Lễ Tân & Đặt Phòng cho Lễ tân trực quầy -->
+    <menuitem id="menu_hotel_frontdesk_incident"
+              name="Báo Cáo Sự Cố Phòng"
+              parent="m_hotel_booking.menu_hotel_booking_parent"
+              action="action_hotel_incident"
+              sequence="5"
+              groups="m_hotel_base.group_hotel_receptionist"/>
 </odoo>

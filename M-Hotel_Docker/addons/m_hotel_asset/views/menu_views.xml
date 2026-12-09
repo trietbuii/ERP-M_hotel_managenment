@@ -28,8 +28,15 @@
               sequence="1"/>
 
     <menuitem id="menu_hotel_maintenance_request_list"
-              name="Phiếu Sửa Chữa Kỹ Thuật"
+              name="Phiếu Sửa Chữa &amp; Bảo Dưỡng"
               parent="menu_hotel_asset_parent"
               action="action_hotel_room_maintenance_requests"
               sequence="2"/>
+
+    <menuitem id="menu_hotel_asset_incident_list"
+              name="Biên Bản Sự Cố Phòng"
+              parent="menu_hotel_asset_parent"
+              action="m_hotel_housekeeping.action_hotel_incident"
+              sequence="3"
+              groups="m_hotel_base.group_hotel_maintenance,m_hotel_base.group_hotel_manager"/>
 </odoo>

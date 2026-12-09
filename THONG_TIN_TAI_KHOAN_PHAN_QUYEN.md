@@ -5,7 +5,7 @@
 > **Nền tảng:** Odoo 19 Community Edition + Docker  
 > **Cơ sở dữ liệu (Database Name):** `mhotel_dev`  
 > **Địa chỉ truy cập (URL):** [http://localhost:8069](http://localhost:8069)  
-> **Mật khẩu dùng chung cho tất cả tài khoản:** `admin`
+> **Quy tắc mật khẩu:** Mật khẩu giống với tên đăng nhập (`<login>` / `<login>`, ví dụ: `admin` / `admin`, `bangiamdoc` / `bangiamdoc`, `bophanletan` / `bophanletan`, `letan` / `letan`)
 
 ---
 
@@ -35,12 +35,12 @@ Hệ thống hỗ trợ 2 kiểu đăng nhập: **Tên đầy đủ theo bộ ph
 
 | STT | Tên hiển thị (Góc phải màn hình) | Tên đăng nhập chuẩn (Login) | Tên đăng nhập viết tắt | Mật khẩu | Các Menu & Phân hệ được phép truy cập (Đã cô lập 100%) |
 | :---: | :--- | :---: | :---: | :---: | :--- |
-| **1** | **Ban Giám Đốc** | `bangiamdoc` | `admin` | `admin` | **Toàn quyền:** Thấy tất cả 8 menu (Sơ đồ, Lễ tân, Buồng phòng, Khách hàng, Kho, Kỹ thuật, Báo cáo, Cấu hình). |
-| **2** | **Bộ phận lễ tân** | `bophanletan` | `letan` | `admin` | **Chỉ thấy:** `Sơ Đồ & Phòng`, `Lễ Tân & Đặt Phòng`, `Khách Hàng`, và mục `Báo Cáo Sự Cố Phòng`. *(Ẩn toàn bộ: Bảng dọn phòng, Kỹ thuật, Kho, Báo cáo, Cấu hình)*. |
-| **3** | **Bộ phận buồng phòng** | `bophanbuongphong` | `buongphong` | `admin` | **Chỉ thấy:** `Sơ Đồ Phòng Trực Quan` và `Buồng Phòng & Sự Cố` (Nhiệm vụ dọn dẹp + Báo sự cố). *(Ẩn toàn bộ: Đặt phòng, Khách hàng, Kỹ thuật, Kho, Báo cáo, Cấu hình)*. |
-| **4** | **Bộ phận Kỹ thuật & Bảo trì** | `bophankythuat` | `kythuat` | `admin` | **Chỉ thấy:** `Kỹ Thuật & Thiết Bị` (Thiết bị phòng, Phiếu sửa chữa) và `Báo Cáo Sự Cố Phòng`. *(Ẩn toàn bộ: Đặt phòng, Buồng phòng, Khách hàng, Kho, Báo cáo, Cấu hình)*. |
-| **5** | **Bộ phận kho** | `bophankho` | `kho` | `admin` | **Chỉ thấy:** `Kho & Vật Tư` (Định mức vật tư tiêu hao buồng phòng). *(Ẩn toàn bộ các menu của 4 bộ phận còn lại)*. |
-| **6** | **Bộ phận tài chính - kế toán** | `bophantaichinhketoan` | `ketoan` | `admin` | **Chỉ thấy:** `Báo Cáo & Phân Tích` (Doanh thu & Công suất) và phân hệ **Hóa đơn** (`Invoicing`). *(Ẩn toàn bộ: Lễ tân, Buồng phòng, Kỹ thuật, Kho, Cấu hình)*. |
+| **1** | **Ban Giám Đốc** | `bangiamdoc` | `admin` | Trùng tên đăng nhập | **Toàn quyền:** Thấy đầy đủ các phân hệ của M-Hotel, `Phân Quyền & Nhân Sự`, `Cấu Hình` & báo cáo đa chi nhánh. |
+| **2** | **Bộ phận lễ tân** | `bophanletan` | `letan` | Trùng tên đăng nhập | **Chỉ thấy:** `Sơ Đồ & Phòng`, `Lễ Tân & Đặt Phòng` (Tìm phòng trống, Đặt phòng, Hóa đơn thu tiền khách, Dịch vụ & Minibar, Báo sự cố), `Khách Hàng`, và phân hệ **Hóa đơn** (`Invoicing`). *(Ẩn: Bảng dọn phòng, Kỹ thuật, Kho, Báo cáo quản trị, Cấu hình)*. |
+| **3** | **Bộ phận buồng phòng** | `bophanbuongphong` | `buongphong` | Trùng tên đăng nhập | **Chỉ thấy:** `Sơ Đồ Phòng Trực Quan` và `Buồng Phòng & Sự Cố` (Nhiệm vụ dọn dẹp + Báo sự cố). *(Ẩn toàn bộ: Đặt phòng, Khách hàng, Kỹ thuật, Kho, Báo cáo, Cấu hình)*. |
+| **4** | **Bộ phận Kỹ thuật & Bảo trì** | `bophankythuat` | `kythuat` | Trùng tên đăng nhập | **Chỉ thấy:** `Sơ Đồ Phòng Trực Quan` *(chỉ xem)* và `Kỹ Thuật & Thiết Bị` (Thiết bị theo phòng, Phiếu sửa chữa & bảo dưỡng, Biên bản sự cố). *(Ẩn toàn bộ: Đặt phòng, Buồng phòng, Khách hàng, Kho, Báo cáo, Cấu hình)*. |
+| **5** | **Bộ phận kho** | `bophankho` | `kho` | Trùng tên đăng nhập | **Thấy:** `Kho & Vật Tư` (Định mức vật tư tiêu hao, Nhật ký xuất vật tư phòng, Danh mục vật tư & Minibar, Mua hàng `RFQ/PO`, Điều phối Nhập/Xuất kho). *(Ẩn các menu Lễ tân, Buồng phòng, Kỹ thuật, Báo cáo, Cấu hình)*. |
+| **6** | **Bộ phận tài chính - kế toán** | `bophantaichinhketoan` | `ketoan` | Trùng tên đăng nhập | **Chỉ thấy:** `Tài Chính & Kế Toán` (Hóa đơn khách hàng, Công nợ nhà cung cấp, Đối soát đơn đặt phòng chỉ đọc) và `Báo Cáo & Phân Tích` (Doanh thu & Công suất 2 chi nhánh). *(Ẩn toàn bộ: Lễ tân, Buồng phòng, Kỹ thuật, Kho, Cấu hình)*. |
 
 ---
 
@@ -50,14 +50,14 @@ Các thành viên nhóm đã được gắn quyền chuẩn xác theo phân côn
 
 | STT | Thành viên nhóm | Vai trò phụ trách | Tên đăng nhập (Login) | Mật khẩu | Quyền truy cập & Menu |
 | :---: | :--- | :--- | :---: | :---: | :--- |
-| 1 | **Bùi Minh Triết** | Project Manager / Ban Giám Đốc | `triet.bm` | `admin` | **Toàn quyền:** Thấy đầy đủ 8 menu quản trị hệ thống. |
-| 2 | **Dương Đình Thảo** | Bộ phận Lễ tân (Booking, Check-in/out) | `thao.dd` | `admin` | **Lễ tân:** Sơ đồ phòng, Đặt phòng, Khách hàng, Báo sự cố. |
-| 3 | **Trần Hoàng Phúc** | Bộ phận Buồng phòng (Trưởng nhóm Buồng phòng) | `phuc.th` | `admin` | **Buồng phòng:** Sơ đồ phòng, Nhiệm vụ dọn phòng, Báo sự cố. |
-| 4 | **Lê Minh Khoa** | Bộ phận Buồng phòng (Nhân viên buồng phòng) | `khoa.lm` | `admin` | **Buồng phòng:** Sơ đồ phòng, Nhiệm vụ dọn phòng, Báo sự cố. |
-| 5 | **Nguyễn Hoàng Nam** | Bộ phận Buồng phòng (Nhân viên buồng phòng) | `nam.nh` | `admin` | **Buồng phòng:** Sơ đồ phòng, Nhiệm vụ dọn phòng, Báo sự cố. |
-| 6 | **Mai Anh Tuấn** | Bộ phận Kỹ thuật & Bảo trì (Thiết bị) | `tuan.ma` | `admin` | **Kỹ thuật:** Thiết bị phòng, Phiếu sửa chữa, Báo sự cố. |
-| 7 | **Nguyễn Quốc Triệu** | Bộ phận Kho (Định mức vật tư, DevOps) | `trieu.nq` | `admin` | **Kho vật tư:** Kho hàng, Định mức vật tư tiêu hao. |
-| 8 | **Đặng Thị Mai Hương** | Bộ phận Tài chính - Kế toán (Hóa đơn & Doanh thu) | `huong.dtm` | `admin` | **Kế toán:** Báo cáo doanh thu & công suất, Phân hệ Hóa đơn. |
+| 1 | **Bùi Minh Triết** | Project Manager / Ban Giám Đốc | `triet.bm` | `triet.bm` | **Toàn quyền:** Thấy đầy đủ phân hệ M-Hotel, Phân quyền & Cấu hình. |
+| 2 | **Dương Đình Thảo** | Bộ phận Lễ tân (Booking, Check-in/out, Thu tiền) | `thao.dd` | `thao.dd` | **Lễ tân:** Sơ đồ phòng, Đặt phòng, Khách hàng, Báo sự cố, Hóa đơn khách hàng. |
+| 3 | **Trần Hoàng Phúc** | Bộ phận Buồng phòng (Trưởng nhóm Buồng phòng) | `phuc.th` | `phuc.th` | **Buồng phòng:** Sơ đồ phòng, Nhiệm vụ dọn phòng, Báo sự cố. |
+| 4 | **Lê Minh Khoa** | Bộ phận Buồng phòng (Nhân viên buồng phòng) | `khoa.lm` | `khoa.lm` | **Buồng phòng:** Sơ đồ phòng, Nhiệm vụ dọn phòng, Báo sự cố. |
+| 5 | **Nguyễn Hoàng Nam** | Bộ phận Buồng phòng (Nhân viên buồng phòng) | `nam.nh` | `nam.nh` | **Buồng phòng:** Sơ đồ phòng, Nhiệm vụ dọn phòng, Báo sự cố. |
+| 6 | **Mai Anh Tuấn** | Bộ phận Kỹ thuật & Bảo trì (Thiết bị) | `tuan.ma` | `tuan.ma` | **Kỹ thuật:** Sơ đồ phòng (chỉ xem), Thiết bị phòng, Phiếu sửa chữa & bảo dưỡng, Sự cố. |
+| 7 | **Nguyễn Quốc Triệu** | Bộ phận Kho (Định mức vật tư, DevOps) | `trieu.nq` | `trieu.nq` | **Kho vật tư:** Định mức vật tư tiêu hao, Nhật ký xuất vật tư, Mua hàng & Kho vận. |
+| 8 | **Đặng Thị Mai Hương** | Bộ phận Tài chính - Kế toán (Hóa đơn & Doanh thu) | `huong.dtm` | `huong.dtm` | **Kế toán:** Hóa đơn thu chi, Công nợ NCC, Đối soát đặt phòng, Báo cáo doanh thu & công suất. |
 
 ---
 
@@ -70,17 +70,15 @@ Các thành viên nhóm đã được gắn quyền chuẩn xác theo phân côn
    - Bấm **"Xác Nhận Giữ Phòng"** ➔ Khách đến bấm **"Nhận Phòng (Check-in)"** (Phòng chuyển sang `Đang ở`).
    - Thêm dịch vụ tiêu dùng minibar / giặt ủi vào tab Folio.
 
-2. **Trả phòng & Xuất hóa đơn (Lễ tân ➔ Kế toán):**
-   - Lễ tân bấm **"Trả Phòng (Check-out)"**:
-     * Phòng tự động đổi trạng thái sang `Chờ dọn` (Dirty).
+2. **Trả phòng (`Check-out` - Lễ tân `bophanletan`):**
+   - Lễ tân kiểm tra, bổ sung dịch vụ minibar / giặt ủi vào tab Folio và bấm **"Trả Phòng"**:
+     * Phòng tự động đổi trạng thái sang `Cần dọn dẹp` (Cleaning).
      * Hệ thống tự động tạo 1 nhiệm vụ dọn phòng cho Buồng phòng.
-   - Bấm **"Tạo Hóa Đơn Khách Hàng"**: Hóa đơn `account.move` được sinh ra với đầy đủ tiền phòng + tiền minibar/dịch vụ.
 
-3. **Đối soát & Thu tiền (Bộ phận Tài chính - Kế toán - `bophantaichinhketoan`):**
-   - Đăng nhập bằng `bophantaichinhketoan`.
-   - Vào phân hệ **Hóa đơn (`Invoicing`)** ➔ Thấy hóa đơn vừa tạo từ đơn đặt phòng.
-   - Xác nhận hóa đơn và ghi nhận thanh toán tiền mặt/chuyển khoản.
-   - Vào menu `Báo Cáo & Phân Tích` ➔ Xem Pivot/Graph doanh thu theo ngày và theo chi nhánh.
+3. **Lập hóa đơn & Thu tiền tại quầy (Lễ tân `bophanletan`) ➔ Đối soát Kế toán (`bophantaichinhketoan`):**
+   - Trên đơn đặt phòng, Lễ tân bấm **"Tạo Hóa Đơn Khách Hàng"**: Hóa đơn `account.move` (`Nháp`) được sinh ra với đầy đủ tiền phòng + tiền minibar/dịch vụ.
+   - Lễ tân kiểm tra chi tiết, bấm **Xác nhận** cấp số `INV/...` và bấm **Thanh toán** để thu tiền mặt/ngân hàng ngay tại quầy.
+   - Bộ phận Tài chính - Kế toán (`bophantaichinhketoan`) quản lý công nợ nhà cung cấp (`BILL/...`), đối soát phiếu thu trên phân hệ **Hóa đơn (`Invoicing`)** và xem `Báo Cáo & Phân Tích` doanh thu & công suất theo chi nhánh.
 
 4. **Dọn phòng & Trừ kho tự động (Buồng phòng ➔ Kho vật tư):**
    - Đăng nhập bằng `bophanbuongphong`.

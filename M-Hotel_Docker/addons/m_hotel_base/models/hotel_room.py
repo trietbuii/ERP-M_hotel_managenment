@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-from odoo import models, fields, api
+from odoo import models, fields, api, _
+from odoo.exceptions import UserError
 
 class HotelRoom(models.Model):
     _name = 'hotel.room'
@@ -28,6 +29,7 @@ class HotelRoom(models.Model):
     
     note = fields.Text(string='Ghi chú đặc biệt')
     color = fields.Integer(string='Color Index', compute='_compute_color')
+    can_edit_master = fields.Boolean(string='Được sửa cấu hình phòng', compute='_compute_can_edit_master')
     active = fields.Boolean(string='Còn sử dụng', default=True)
 
     _name_company_uniq = models.Constraint(
@@ -47,6 +49,17 @@ class HotelRoom(models.Model):
         }
         for rec in self:
             rec.color = color_map.get(rec.status, 0)
+
+    def _compute_can_edit_master(self):
+        is_mgr = self.env.user.has_group('m_hotel_base.group_hotel_manager')
+        for rec in self:
+            rec.can_edit_master = is_mgr
+
+    def write(self, vals):
+        master_fields = {'name', 'room_type_id', 'floor', 'company_id', 'price_night', 'price_hour'}
+        if (master_fields & set(vals.keys())) and not self.env.su and not self.env.user.has_group('m_hotel_base.group_hotel_manager'):
+            raise UserError(_("Chỉ Ban Giám Đốc / Quản lý khách sạn mới có quyền thay đổi cấu hình gốc và đơn giá niêm yết của phòng!"))
+        return super().write(vals)
 
     def action_set_available(self):
         self.write({'status': 'available', 'current_guest': False})

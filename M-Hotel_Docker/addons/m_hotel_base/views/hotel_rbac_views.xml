@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================================================================= -->
+    <!-- PHẦN 1: GIAO DIỆN MA TRẬN PHÂN QUYỀN 6 BỘ PHẬN (hotel.department.role) -->
+    <!-- ======================================================================= -->
+
+    <!-- 1.1 Kanban View: Sơ Đồ 6 Bộ Phận & Quyền Hạn Trực Quan -->
+    <record id="view_hotel_department_role_kanban" model="ir.ui.view">
+        <field name="name">hotel.department.role.kanban</field>
+        <field name="model">hotel.department.role</field>
+        <field name="arch" type="xml">
+            <kanban create="0" delete="0" class="o_kanban_dashboard">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="color"/>
+                <field name="demo_login"/>
+                <field name="branch_policy"/>
+                <field name="allowed_apps"/>
+                <field name="allowed_menus_summary"/>
+                <field name="restricted_summary"/>
+                <field name="user_count"/>
+                <field name="menu_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_color_#{record.color.raw_value} oe_kanban_global_click p-3 shadow-sm rounded border h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <strong class="fs-5 text-primary d-block">
+                                            <field name="name"/>
+                                        </strong>
+                                        <span class="small text-muted">
+                                            Login chuẩn: <strong class="text-dark"><field name="demo_login"/></strong>
+                                        </span>
+                                    </div>
+                                    <span class="badge rounded-pill text-bg-primary px-2 py-1">
+                                        <i class="fa fa-users me-1" title="Nhân sự"/>
+                                        <field name="user_count"/> tài khoản
+                                    </span>
+                                </div>
+
+                                <div class="mb-2">
+                                    <span class="badge text-bg-light border text-dark me-1">
+                                        <i class="fa fa-building-o me-1 text-primary" title="Phạm vi chi nhánh"/>
+                                        <field name="branch_policy"/>
+                                    </span>
+                                    <span class="badge text-bg-light border text-dark">
+                                        <i class="fa fa-th-large me-1 text-success" title="App Switcher"/>
+                                        <field name="allowed_apps"/>
+                                    </span>
+                                </div>
+
+                                <div class="p-2 rounded bg-light border-start border-success border-3 mb-2 small">
+                                    <div class="fw-bold text-success mb-1">
+                                        <i class="fa fa-check-circle me-1" title="Được phép truy cập"/>Menu &amp; Nghiệp vụ được cấp:
+                                    </div>
+                                    <div class="text-dark"><field name="allowed_menus_summary"/></div>
+                                </div>
+
+                                <div t-if="record.restricted_summary.raw_value" class="p-2 rounded bg-light border-start border-danger border-3 small">
+                                    <div class="fw-bold text-danger mb-1">
+                                        <i class="fa fa-lock me-1" title="Cô lập"/>Đã cô lập / Ẩn:
+                                    </div>
+                                    <div class="text-muted"><field name="restricted_summary"/></div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
+                                <span class="small text-muted">
+                                    <i class="fa fa-list-ul me-1" title="Menu"/>
+                                    <field name="menu_count"/> menu gắn quyền
+                                </span>
+                                <button name="action_open_department_users" type="object" class="btn btn-primary btn-sm">
+                                    <i class="fa fa-user-plus me-1" title="Quản lý nhân sự"/>Phân Quyền Nhân Sự
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- 1.2 List View: Bảng Ma Trận Phân Quyền RBAC 6 Bộ Phận x 10 Chức Năng -->
+    <record id="view_hotel_department_role_list" model="ir.ui.view">
+        <field name="name">hotel.department.role.list</field>
+        <field name="model">hotel.department.role</field>
+        <field name="arch" type="xml">
+            <list string="Ma Trận Phân Quyền RBAC Theo Bộ Phận" create="0" delete="0">
+                <field name="sequence" widget="handle"/>
+                <field name="name" class="fw-bold"/>
+                <field name="demo_login"/>
+                <field name="user_count" string="Số TK"/>
+                <field name="perm_room_map" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_booking" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_guest" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_housekeeping" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_incident" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_maintenance" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_inventory" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_purchase" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_accounting" widget="boolean_toggle" readonly="1"/>
+                <field name="perm_report_config" widget="boolean_toggle" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 1.3 Form View: Chi Tiết Bộ Phận, Gán Thành Viên & Kiểm Toán Quyền CRUD -->
+    <record id="view_hotel_department_role_form" model="ir.ui.view">
+        <field name="name">hotel.department.role.form</field>
+        <field name="model">hotel.department.role</field>
+        <field name="arch" type="xml">
+            <form string="Chi Tiết Phân Quyền Bộ Phận" create="0" delete="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_department_users" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="user_count" widget="statinfo" string="Nhân sự"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <span class="o_form_label">Bộ Phận Tổ Chức &amp; Nhóm Quyền RBAC</span>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Định danh &amp; Nhóm quyền hệ thống">
+                            <field name="code" readonly="1"/>
+                            <field name="group_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="demo_login" readonly="1"/>
+                        </group>
+                        <group string="Chính sách cô lập giao diện">
+                            <field name="branch_policy"/>
+                            <field name="allowed_apps"/>
+                            <field name="menu_count" string="Tổng số Menu được cấp"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Nhân Sự Thuộc Bộ Phận" name="members">
+                            <field name="user_ids" domain="[('share', '=', False), ('id', '!=', 1)]">
+                                <list string="Danh Sách Tài Khoản Thuộc Bộ Phận">
+                                    <field name="name"/>
+                                    <field name="login"/>
+                                    <field name="company_id" string="Chi nhánh chính"/>
+                                    <field name="company_ids" widget="many2many_tags" string="Các chi nhánh được cấp"/>
+                                    <field name="hotel_branch_scope" widget="badge"
+                                           decoration-success="hotel_branch_scope == 'multi'"
+                                           decoration-info="hotel_branch_scope == 'single'"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Ma Trận Chức Năng Nghiệp Vụ" name="matrix">
+                            <group>
+                                <group string="Khối Tiền Sảnh &amp; Buồng Phòng">
+                                    <field name="perm_room_map" widget="boolean_toggle"/>
+                                    <field name="perm_booking" widget="boolean_toggle"/>
+                                    <field name="perm_guest" widget="boolean_toggle"/>
+                                    <field name="perm_housekeeping" widget="boolean_toggle"/>
+                                    <field name="perm_incident" widget="boolean_toggle"/>
+                                </group>
+                                <group string="Khối Kỹ Thuật, Cung Ứng &amp; Quản Trị">
+                                    <field name="perm_maintenance" widget="boolean_toggle"/>
+                                    <field name="perm_inventory" widget="boolean_toggle"/>
+                                    <field name="perm_purchase" widget="boolean_toggle"/>
+                                    <field name="perm_accounting" widget="boolean_toggle"/>
+                                    <field name="perm_report_config" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                            <group string="Mô tả phạm vi truy cập &amp; cô lập">
+                                <field name="allowed_menus_summary"/>
+                                <field name="restricted_summary"/>
+                                <field name="description"/>
+                            </group>
+                        </page>
+
+                        <page string="Menu Giao Diện Được Cấp" name="menus">
+                            <field name="menu_access_ids" readonly="1">
+                                <list string="Menu Odoo Được Phép Hiển Thị">
+                                    <field name="complete_name" string="Đường dẫn Menu đầy đủ"/>
+                                    <field name="sequence"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Quyền Dữ Liệu CRUD (ACL)" name="acls">
+                            <field name="model_access_ids" readonly="1">
+                                <list string="Danh Sách Quyền Truy Cập Bảng Dữ Liệu (ir.model.access)">
+                                    <field name="name" string="Mã quy tắc"/>
+                                    <field name="model_id" string="Đối tượng dữ liệu (Model)"/>
+                                    <field name="perm_read" string="Xem (Read)"/>
+                                    <field name="perm_write" string="Sửa (Write)"/>
+                                    <field name="perm_create" string="Tạo mới (Create)"/>
+                                    <field name="perm_unlink" string="Xóa (Delete)"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hotel_department_role_matrix" model="ir.actions.act_window">
+        <field name="name">Ma Trận Phân Quyền Theo Bộ Phận</field>
+        <field name="res_model">hotel.department.role</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Quản trị trực quan sơ đồ phân quyền 6 bộ phận khách sạn M-Hotel
+            </p>
+        </field>
+    </record>
+
+    <!-- ======================================================================= -->
+    <!-- PHẦN 2: GIAO DIỆN QUẢN LÝ & GÁN QUYỀN NHÂN SỰ (res.users Custom Views)  -->
+    <!-- ======================================================================= -->
+
+    <!-- 2.1 Kanban View: Kéo-Thả Nhân Sự Giữa Các Cột Bộ Phận -->
+    <record id="view_hotel_staff_user_kanban" model="ir.ui.view">
+        <field name="name">res.users.hotel.rbac.kanban</field>
+        <field name="model">res.users</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="hotel_role" class="o_kanban_small_column">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="login"/>
+                <field name="hotel_role"/>
+                <field name="hotel_role_color"/>
+                <field name="company_id"/>
+                <field name="hotel_branch_scope"/>
+                <field name="hotel_access_summary"/>
+                <field name="image_128"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_color_#{record.hotel_role_color.raw_value} oe_kanban_global_click p-2 shadow-sm rounded border">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <div class="d-flex align-items-center">
+                                    <field name="image_128" widget="image" class="oe_avatar me-2" options="{'size': [36, 36]}"/>
+                                    <div>
+                                        <strong class="d-block text-primary"><field name="name"/></strong>
+                                        <span class="small text-muted">
+                                            <i class="fa fa-key me-1" title="Tài khoản đăng nhập"/><field name="login"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="small text-muted my-1 text-truncate" t-att-title="record.hotel_access_summary.raw_value">
+                                <field name="hotel_access_summary"/>
+                            </div>
+                            <div class="mt-2 pt-1 border-top d-flex justify-content-between align-items-center">
+                                <span class="small text-dark">
+                                    <i class="fa fa-building-o me-1 text-primary" title="Chi nhánh chính"/>
+                                    <field name="company_id"/>
+                                </span>
+                                <span t-if="record.hotel_branch_scope.raw_value == 'multi'" class="badge text-bg-success">Đa cơ sở</span>
+                                <span t-else="" class="badge text-bg-secondary">1 Cơ sở</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- 2.2 List View: Danh Sách Tài Khoản & Đổi Nhanh Vai Trò Bộ Phận -->
+    <record id="view_hotel_staff_user_list" model="ir.ui.view">
+        <field name="name">res.users.hotel.rbac.list</field>
+        <field name="model">res.users</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Danh Sách Phân Quyền Tài Khoản Nhân Sự"
+                  decoration-primary="hotel_role == 'manager'"
+                  decoration-info="hotel_role == 'receptionist'"
+                  decoration-success="hotel_role == 'housekeeping'"
+                  decoration-warning="hotel_role == 'maintenance'">
+                <field name="name" string="Họ và tên / Tên hiển thị"/>
+                <field name="login" string="Tên đăng nhập (Login)"/>
+                <field name="hotel_role" widget="badge"
+                       decoration-primary="hotel_role == 'manager'"
+                       decoration-info="hotel_role == 'receptionist'"
+                       decoration-success="hotel_role == 'housekeeping'"
+                       decoration-warning="hotel_role == 'maintenance'"
+                       decoration-danger="hotel_role == 'accountant'"/>
+                <field name="company_id" string="Chi nhánh chính"/>
+                <field name="company_ids" widget="many2many_tags" string="Các chi nhánh được phép xem"/>
+                <field name="hotel_branch_scope" widget="badge"
+                       decoration-success="hotel_branch_scope == 'multi'"
+                       decoration-muted="hotel_branch_scope == 'single'"/>
+                <field name="hotel_access_summary"/>
+                <button name="action_grant_all_branches" string="Cấp Cả 2 Chi Nhánh" type="object"
+                        icon="fa-globe" class="btn-link" invisible="hotel_branch_scope == 'multi'"/>
+                <button name="action_restrict_primary_branch" string="Chỉ 1 Chi Nhánh" type="object"
+                        icon="fa-compress" class="btn-link text-warning"
+                        invisible="hotel_branch_scope == 'single' or hotel_role == 'manager'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2.3 Form View: Thiết Lập Vai Trò Bộ Phận, Phạm Vi Chi Nhánh & Đặt Lại Mật Khẩu -->
+    <record id="view_hotel_staff_user_form" model="ir.ui.view">
+        <field name="name">res.users.hotel.rbac.form</field>
+        <field name="model">res.users</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Phân Quyền Tài Khoản Nhân Sự M-Hotel">
+                <header>
+                    <button name="action_grant_all_branches" string="Cấp Quyền Liên Chi Nhánh (Gia Lai &amp; Vũng Tàu)"
+                            type="object" class="btn-primary" invisible="hotel_branch_scope == 'multi'"/>
+                    <button name="action_restrict_primary_branch" string="Cô Lập Về 1 Chi Nhánh Chính"
+                            type="object" class="btn-secondary"
+                            invisible="hotel_branch_scope == 'single' or hotel_role == 'manager'"/>
+                </header>
+                <sheet>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" string="Họ và Tên Nhân Sự / Bộ Phận"/>
+                        <h1><field name="name" placeholder="VD: Nguyễn Văn A (Lễ tân ca sáng)"/></h1>
+                        <label for="login" string="Tên đăng nhập (Login)"/>
+                        <h3><field name="login" placeholder="VD: letan.ca1"/></h3>
+                    </div>
+
+                    <group>
+                        <group string="1. Phân Công Bộ Phận &amp; Vai Trò (RBAC)">
+                            <field name="hotel_role" widget="radio"/>
+                        </group>
+                        <group string="2. Phạm Vi Cơ Sở / Chi Nhánh Khách Sạn">
+                            <field name="company_id" string="Chi nhánh làm việc chính"/>
+                            <field name="company_ids" widget="many2many_tags" string="Các chi nhánh được truy cập"/>
+                            <field name="hotel_branch_scope" widget="badge"
+                                   decoration-success="hotel_branch_scope == 'multi'"
+                                   decoration-info="hotel_branch_scope == 'single'"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+
+                    <group string="3. Tóm Tắt Quyền Giao Diện &amp; Nghiệp Vụ Tự Động Áp Dụng">
+                        <field name="hotel_access_summary" readonly="1"/>
+                    </group>
+
+                    <group string="4. Cấp Mới / Đặt Lại Mật Khẩu Đăng Nhập">
+                        <group>
+                            <field name="hotel_temp_password" password="True" placeholder="Nhập mật khẩu mới (để trống khi tạo mới sẽ lấy trùng tên đăng nhập)"/>
+                        </group>
+                        <group>
+                            <button name="action_apply_hotel_password" string="Cập Nhật Mật Khẩu Ngay"
+                                    type="object" class="btn-warning" icon="fa-key"
+                                    invisible="not id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 2.4 Search View -->
+    <record id="view_hotel_staff_user_search" model="ir.ui.view">
+        <field name="name">res.users.hotel.rbac.search</field>
+        <field name="model">res.users</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search string="Tìm Kiếm Tài Khoản Nhân Sự">
+                <field name="name"/>
+                <field name="login"/>
+                <field name="hotel_role"/>
+                <field name="company_id"/>
+                <separator/>
+                <filter string="Ban Giám Đốc" name="role_manager" domain="[('hotel_role', '=', 'manager')]"/>
+                <filter string="Bộ phận Lễ tân" name="role_receptionist" domain="[('hotel_role', '=', 'receptionist')]"/>
+                <filter string="Bộ phận Buồng phòng" name="role_housekeeping" domain="[('hotel_role', '=', 'housekeeping')]"/>
+                <filter string="Bộ phận Kỹ thuật" name="role_maintenance" domain="[('hotel_role', '=', 'maintenance')]"/>
+                <filter string="Bộ phận Kho" name="role_stock" domain="[('hotel_role', '=', 'stock')]"/>
+                <filter string="Bộ phận Kế toán" name="role_accountant" domain="[('hotel_role', '=', 'accountant')]"/>
+                <separator/>
+                <filter string="Liên Chi Nhánh (Đa Cơ Sở)" name="multi_branch" domain="[('hotel_branch_scope', '=', 'multi')]"/>
+                <filter string="1 Chi Nhánh Cố Định" name="single_branch" domain="[('hotel_branch_scope', '=', 'single')]"/>
+                <group>
+                    <filter string="Bộ Phận / Vai Trò" name="group_by_hotel_role" context="{'group_by': 'hotel_role'}"/>
+                    <filter string="Chi Nhánh Chính" name="group_by_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Phạm Vi Chi Nhánh" name="group_by_scope" context="{'group_by': 'hotel_branch_scope'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- 2.5 Window Action gắn chặt với 3 View chuyên biệt của M-Hotel -->
+    <record id="action_hotel_staff_permissions" model="ir.actions.act_window">
+        <field name="name">Phân Quyền Tài Khoản Nhân Sự</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('share', '=', False), ('id', '!=', 1)]</field>
+        <field name="context">{'from_hotel_rbac_ui': True}</field>
+        <field name="search_view_id" ref="view_hotel_staff_user_search"/>
+    </record>
+
+    <record id="action_hotel_staff_permissions_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_hotel_staff_user_kanban"/>
+        <field name="act_window_id" ref="action_hotel_staff_permissions"/>
+    </record>
+
+    <record id="action_hotel_staff_permissions_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_hotel_staff_user_list"/>
+        <field name="act_window_id" ref="action_hotel_staff_permissions"/>
+    </record>
+
+    <record id="action_hotel_staff_permissions_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_hotel_staff_user_form"/>
+        <field name="act_window_id" ref="action_hotel_staff_permissions"/>
+    </record>
+
+    <!-- ======================================================================= -->
+    <!-- PHẦN 3: MENU QUẢN TRỊ PHÂN QUYỀN & NHÂN SỰ TRÊN THANH ĐIỀU HƯỚNG M-HOTEL -->
+    <!-- ======================================================================= -->
+
+    <menuitem id="menu_hotel_rbac_parent"
+              name="Phân Quyền &amp; Nhân Sự"
+              parent="menu_hotel_root"
+              sequence="95"
+              groups="group_hotel_manager"/>
+
+    <menuitem id="menu_hotel_rbac_matrix"
+              name="Ma Trận Phân Quyền Bộ Phận"
+              parent="menu_hotel_rbac_parent"
+              action="action_hotel_department_role_matrix"
+              sequence="1"
+              groups="group_hotel_manager"/>
+
+    <menuitem id="menu_hotel_rbac_users"
+              name="Tài Khoản &amp; Gán Quyền Nhân Sự"
+              parent="menu_hotel_rbac_parent"
+              action="action_hotel_staff_permissions"
+              sequence="2"
+              groups="group_hotel_manager"/>
+</odoo>

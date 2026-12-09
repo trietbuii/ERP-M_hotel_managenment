@@ -1,23 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Root Menu Khách Sạn -->
+    <!-- Root Menu Khách Sạn (Sequence 1: Ứng dụng mặc định ngay khi đăng nhập) -->
     <menuitem id="menu_hotel_root"
               name="Khách Sạn (M-Hotel)"
               web_icon="m_hotel_base,static/description/icon.png"
-              sequence="10"/>
+              sequence="1"
+              groups="group_hotel_receptionist,group_hotel_housekeeping,group_hotel_maintenance,group_hotel_stock,group_hotel_accountant,group_hotel_manager"/>
 
     <!-- Menu Sơ đồ & Danh mục phòng -->
     <menuitem id="menu_hotel_rooms_parent"
               name="Sơ Đồ &amp; Phòng"
               parent="menu_hotel_root"
               sequence="10"
-              groups="group_hotel_receptionist,group_hotel_housekeeping,group_hotel_manager"/>
+              groups="group_hotel_receptionist,group_hotel_housekeeping,group_hotel_maintenance,group_hotel_manager"/>
 
     <menuitem id="menu_hotel_room_map"
               name="Sơ Đồ Phòng Trực Quan"
               parent="menu_hotel_rooms_parent"
               action="action_hotel_room_map"
-              sequence="1"/>
+              sequence="1"
+              groups="group_hotel_receptionist,group_hotel_housekeeping,group_hotel_maintenance,group_hotel_manager"/>
 
     <menuitem id="menu_hotel_room_list"
               name="Danh Sách Phòng"
@@ -65,4 +67,11 @@
               parent="menu_hotel_config_parent"
               action="action_hotel_room_rate"
               sequence="2"/>
+
+    <menuitem id="menu_hotel_branches"
+              name="Cơ Sở &amp; Chi Nhánh Khách Sạn"
+              parent="menu_hotel_config_parent"
+              action="base.action_res_company_form"
+              sequence="3"
+              groups="group_hotel_manager"/>
 </odoo>

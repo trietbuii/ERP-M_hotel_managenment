@@ -15,6 +15,7 @@ M-Hotel Asset & Maintenance (m_hotel_asset):
     'license': 'LGPL-3',
     'depends': ['m_hotel_base', 'm_hotel_housekeeping', 'maintenance'],
     'data': [
+        'security/security.xml',
         'security/ir.model.access.csv',
         'views/maintenance_equipment_views.xml',
         'views/maintenance_request_views.xml',
