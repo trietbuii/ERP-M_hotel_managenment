@@ -17,7 +17,7 @@ M-Hotel Core (m_hotel_base):
     """,
     'author': 'Group 12 — Enterprise Resource Planning (ERP)',
     'license': 'LGPL-3',
-    'depends': ['base', 'mail', 'contacts', 'product', 'account', 'stock', 'purchase'],
+    'depends': ['base', 'mail', 'contacts', 'product', 'account', 'stock', 'purchase', 'auth_password_policy', 'auth_timeout'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
@@ -28,6 +28,7 @@ M-Hotel Core (m_hotel_base):
         'views/product_template_views.xml',
         'views/menu_views.xml',
         'views/hotel_rbac_views.xml',
+        'views/hotel_audit_views.xml',
         'data/rbac_role_data.xml',
         'data/demo_data.xml',
     ],

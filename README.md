@@ -75,19 +75,21 @@ docker compose ps
 
 ---
 
-## 🧪 Kiểm Thử Tự Động (Automated Unit Tests)
+## 🧪 Kiểm Thử Tự Động & Đảm Bảo Chất Lượng (QA/QC)
 
-Các quy trình nghiệp vụ và ràng buộc cốt lõi (*chống trùng lịch phòng, vòng đời trạng thái buồng phòng, tự động trừ kho định mức*) được kiểm chứng bằng bộ Unit Tests tự động:
+Các quy trình nghiệp vụ và ràng buộc cốt lõi (*phân quyền RBAC UI, chống trùng lịch phòng đêm/giờ, vòng đời trạng thái buồng phòng, tự động trừ kho định mức*) được kiểm chứng bằng bộ Unit Tests tự động:
 ```bash
 docker exec -i m-hotel-web odoo -c /etc/odoo/odoo.conf -d mhotel_dev --http-port=8070 \
-  --test-tags /m_hotel_booking,/m_hotel_housekeeping,/m_hotel_inventory --stop-after-init
+  --test-tags /m_hotel_base,/m_hotel_booking,/m_hotel_housekeeping,/m_hotel_inventory --stop-after-init
 ```
-**Kết quả kiểm thử:** `14 tests, 0 failures, 0 errors (100% Pass Rate)`.
+**Kết quả kiểm thử tự động:** `20 tests, 0 failures, 0 errors (100% Pass Rate)` *(cùng `20/20` tài khoản xác thực HTTP Pass và `16/16` kịch bản UAT đạt chuẩn)*.
 
 ---
 
-## 📄 Tài Liệu Báo Cáo & Slide Tiến Độ
+## 📄 Tài Liệu Báo Cáo, QA/QC & Slide Tiến Độ
 
+- **Báo cáo QA/QC & Kiểm thử hệ thống (Chương 4):** [BAO_CAO_QA_QC_KIEM_THU_M_HOTEL.docx](file:///home/trietbui/Documents/HK5/Hoach_Dinh/ERP-M_hotel_managenment/BAO_CAO_QA_QC_KIEM_THU_M_HOTEL.docx) | [CHUONG_4_QA_QC_VA_KIEM_THU_HE_THONG.md](file:///home/trietbui/Documents/HK5/Hoach_Dinh/ERP-M_hotel_managenment/CHUONG_4_QA_QC_VA_KIEM_THU_HE_THONG.md)
+- **Ma trận 36 Test Cases (Unit Test + UAT/RBAC — Excel UTF-8):** [QA_QC_Test_Cases_M_Hotel.csv](file:///home/trietbui/Documents/HK5/Hoach_Dinh/ERP-M_hotel_managenment/QA_QC_Test_Cases_M_Hotel.csv)
 - **Báo cáo đồ án mới nhất (PDF):** [IS336.R11_ERP-5.pdf](file:///home/trietbui/Documents/HK5/Hoach_Dinh/ERP-M_hotel_managenment/IS336.R11_ERP-5.pdf)
 - **Project Charter:** [Project_Charter_M-Hotel.docx](file:///home/trietbui/Documents/HK5/Hoach_Dinh/ERP-M_hotel_managenment/Project_Charter_M-Hotel.docx)
 - **Bộ Slide báo cáo tiến độ (11 trang):** [BAO_CAO_TIEN_DO_NHOM_12_M_HOTEL.pptx](file:///home/trietbui/Documents/HK5/Hoach_Dinh/ERP-M_hotel_managenment/BAO_CAO_TIEN_DO_NHOM_12_M_HOTEL.pptx) | [BAO_CAO_TIEN_DO_NHOM_12_M_HOTEL.pdf](file:///home/trietbui/Documents/HK5/Hoach_Dinh/ERP-M_hotel_managenment/BAO_CAO_TIEN_DO_NHOM_12_M_HOTEL.pdf)

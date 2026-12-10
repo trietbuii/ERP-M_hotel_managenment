@@ -45,6 +45,7 @@ class HotelDepartmentRole(models.Model):
         'ir.ui.menu',
         string='Menu Giao diện được gắn quyền',
         compute='_compute_role_relations',
+        inverse='_inverse_menu_access_ids',
     )
     menu_count = fields.Integer(string='Số Menu', compute='_compute_role_relations')
 
@@ -52,7 +53,7 @@ class HotelDepartmentRole(models.Model):
         'ir.model.access',
         related='group_id.model_access',
         string='Quyền Truy Cập Dữ Liệu (CRUD)',
-        readonly=True,
+        readonly=False,
     )
 
     _code_uniq = models.Constraint(
@@ -100,6 +101,11 @@ class HotelDepartmentRole(models.Model):
                 if not u.has_group('base.group_system'):
                     u.write({'hotel_role': False})
 
+    def _inverse_menu_access_ids(self):
+        for rec in self:
+            if rec.group_id:
+                rec.group_id.sudo().write({'menu_access': [(6, 0, rec.menu_access_ids.ids)]})
+
     def action_open_department_users(self):
         self.ensure_one()
         action = self.env['ir.actions.actions']._for_xml_id('m_hotel_base.action_hotel_staff_permissions')
@@ -143,3 +149,13 @@ class HotelDepartmentRole(models.Model):
         dash_menu = self.env.ref('spreadsheet_dashboard.spreadsheet_dashboard_menu_root', raise_if_not_found=False)
         if dash_menu and group_sys:
             dash_menu.sudo().write({'group_ids': [(6, 0, [group_sys.id])]})
+
+        # Thiết lập chính sách độ dài mật khẩu tối thiểu 8 ký tự (auth_password_policy)
+        ICP = self.env['ir.config_parameter'].sudo()
+        if int(ICP.get_param('auth_password_policy.minlength', 0) or 0) < 8:
+            ICP.set_param('auth_password_policy.minlength', '8')
+
+        # Khởi tạo mốc đổi mật khẩu 90 ngày cho các tài khoản chưa có
+        self.env.cr.execute(
+            "UPDATE res_users SET hotel_password_changed_at = NOW() WHERE hotel_password_changed_at IS NULL AND share = FALSE"
+        )

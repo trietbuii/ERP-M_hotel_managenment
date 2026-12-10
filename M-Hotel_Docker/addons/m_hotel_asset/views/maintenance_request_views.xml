@@ -24,4 +24,16 @@
             </xpath>
         </field>
     </record>
+
+    <record id="hr_equipment_request_view_graph_hotel_inherit" model="ir.ui.view">
+        <field name="name">maintenance.request.graph.hotel.inherit</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_graph"/>
+        <field name="arch" type="xml">
+            <xpath expr="//graph/field[@name='user_id']" position="replace"/>
+            <xpath expr="//graph/field[@name='stage_id']" position="after">
+                <field name="maintenance_type"/>
+            </xpath>
+        </field>
+    </record>
 </odoo>

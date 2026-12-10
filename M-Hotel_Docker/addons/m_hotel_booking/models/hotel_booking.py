@@ -200,11 +200,28 @@ class HotelBooking(models.Model):
     # ==========================================
     # WORKFLOW ACTIONS
     # ==========================================
+    def _log_booking_audit(self, action_type, summary, old_val=False, new_val=False, severity='info'):
+        if 'hotel.audit.log' in self.env and not self.env.su:
+            for rec in self:
+                self.env['hotel.audit.log'].log_event(
+                    action_type=action_type,
+                    severity=severity,
+                    target_model='hotel.booking',
+                    target_res_id=rec.id,
+                    target_name=rec.name,
+                    summary=summary % {'name': rec.name, 'room': rec.room_id.name},
+                    old_value=old_val,
+                    new_value=new_val,
+                    company=rec.company_id,
+                )
+
     def action_confirm(self):
         for rec in self:
+            old_state = rec.state
             rec.write({'state': 'confirmed'})
             if rec.room_id.status == 'available':
                 rec.room_id.write({'status': 'reserved'})
+            rec._log_booking_audit('record_write', "Xác nhận giữ phòng %(name)s (%(room)s)", old_state, 'confirmed')
 
     def action_check_in(self):
         for rec in self:
@@ -215,14 +232,17 @@ class HotelBooking(models.Model):
             if rec.room_id.status in ['maintenance', 'out_of_service']:
                 raise UserError(_("Phòng %s đang bảo trì hoặc tạm khóa, không thể nhận phòng!") % rec.room_id.name)
             
+            old_state = rec.state
             rec.write({'state': 'check_in'})
             rec.room_id.write({
                 'status': 'occupied',
                 'current_guest': rec.partner_id.name,
             })
+            rec._log_booking_audit('record_write', "Nhận phòng %(name)s (%(room)s)", old_state, 'check_in')
 
     def action_check_out(self):
         for rec in self:
+            old_state = rec.state
             rec.write({'state': 'check_out'})
             # Chuyển phòng sang trạng thái Cần dọn dẹp
             rec.room_id.write({
@@ -232,6 +252,7 @@ class HotelBooking(models.Model):
             # Tự động thông báo hoặc tạo task buồng phòng (thông qua hook m_hotel_housekeeping)
             if hasattr(self.env['hotel.booking'], '_auto_create_housekeeping_task'):
                 rec._auto_create_housekeeping_task()
+            rec._log_booking_audit('record_write', "Trả phòng %(name)s (%(room)s)", old_state, 'check_out')
 
     def action_cancel(self):
         for rec in self:
@@ -247,6 +268,36 @@ class HotelBooking(models.Model):
                 ])
                 if not other_confirmed:
                     rec.room_id.write({'status': 'available', 'current_guest': False})
+            rec._log_booking_audit('record_write', "Hủy đặt phòng %(name)s (%(room)s)", prev_state, 'cancel', severity='warning')
+
+    def unlink(self):
+        if 'hotel.audit.log' in self.env and not self.env.su:
+            for rec in self:
+                self.env['hotel.audit.log'].log_event(
+                    action_type='record_unlink',
+                    severity='critical',
+                    target_model='hotel.booking',
+                    target_res_id=rec.id,
+                    target_name=rec.name,
+                    summary=_("Xóa đơn đặt phòng %s (%s)") % (rec.name, rec.room_id.name),
+                    old_value=rec.state,
+                    company=rec.company_id,
+                )
+        return super().unlink()
+
+    def export_data(self, fields_to_export):
+        res = super().export_data(fields_to_export)
+        if 'hotel.audit.log' in self.env and not self.env.su:
+            self.env['hotel.audit.log'].log_event(
+                action_type='export',
+                severity='warning',
+                target_model='hotel.booking',
+                target_name=_("Xuất %s đơn đặt phòng") % len(self),
+                summary=_("Xuất dữ liệu đặt phòng (%s bản ghi): %s") % (
+                    len(self), ", ".join(fields_to_export[:8])
+                ),
+            )
+        return res
 
     def write(self, vals):
         old_rooms = {rec.id: rec.room_id for rec in self if rec.state == 'check_in'} if 'room_id' in vals else {}
