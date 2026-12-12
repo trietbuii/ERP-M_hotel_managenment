@@ -87,7 +87,9 @@
                     </div>
                     <group>
                         <group string="Khách hàng &amp; Phòng">
-                            <field name="partner_id" context="{'default_is_company': False, 'form_view_ref': 'm_hotel_base.view_hotel_guest_form'}"/>
+                            <field name="partner_id"
+                                   domain="[('user_ids', '=', False)]"
+                                   context="{'default_is_company': False, 'form_view_ref': 'm_hotel_base.view_hotel_guest_form'}"/>
                             <field name="phone"/>
                             <field name="email"/>
                             <field name="company_id"/>

@@ -8,6 +8,8 @@ access_hotel_room_receptionist,hotel.room.receptionist,model_hotel_room,group_ho
 access_hotel_room_housekeeping,hotel.room.housekeeping,model_hotel_room,group_hotel_housekeeping,1,1,0,0
 access_hotel_room_maintenance,hotel.room.maintenance,model_hotel_room,group_hotel_maintenance,1,1,0,0
 access_hotel_room_manager,hotel.room.manager,model_hotel_room,group_hotel_manager,1,1,1,1
+access_res_partner_receptionist,res.partner.hotel.receptionist,base.model_res_partner,group_hotel_receptionist,1,1,1,0
+access_res_partner_manager,res.partner.hotel.manager,base.model_res_partner,group_hotel_manager,1,1,1,1
 access_hotel_department_role_manager,hotel.department.role.manager,model_hotel_department_role,group_hotel_manager,1,1,1,0
 access_hotel_audit_log_manager,hotel.audit.log.manager,model_hotel_audit_log,group_hotel_manager,1,0,0,0
 access_hotel_password_history_manager,hotel.user.password.history.manager,model_hotel_user_password_history,group_hotel_manager,1,0,0,0

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from odoo.tests.common import TransactionCase, tagged
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, AccessError
 
 
 @tagged('post_install', '-at_install')
@@ -143,3 +143,24 @@ class TestHotelRbacUI(TransactionCase):
             read_logs[0].with_user(manager).write({'summary': 'Sửa dấu vết'})
         with self.assertRaises(UserError):
             read_logs[0].with_user(manager).unlink()
+
+    def test_06_receptionist_can_create_and_edit_guest(self):
+        """TC06: Bộ phận Lễ tân có quyền tạo và cập nhật Hồ sơ Khách hàng nhưng không được xóa"""
+        recep_user = self.Users.with_context(from_hotel_rbac_ui=True).create({
+            'name': 'Lễ Tân Tạo Khách Test',
+            'login': 'test_recep_create_guest',
+            'hotel_role': 'receptionist',
+        })
+        PartnerAsRecep = self.env['res.partner'].with_user(recep_user)
+        new_guest = PartnerAsRecep.create({
+            'name': 'Khách Hàng Mới Demo',
+            'is_company': False,
+            'phone': '0911222333',
+            'id_card_number': '064200001122',
+        })
+        self.assertTrue(new_guest.exists())
+        new_guest.write({'phone': '0911222444', 'hotel_guest_type': 'vip'})
+        self.assertEqual(new_guest.phone, '0911222444')
+        self.assertEqual(new_guest.hotel_guest_type, 'vip')
+        with self.assertRaises(AccessError):
+            new_guest.unlink()

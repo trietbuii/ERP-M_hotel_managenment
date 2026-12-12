@@ -319,3 +319,35 @@ class TestHotelWorkflow(TransactionCase):
         self.assertEqual(b2.state, 'invoiced')
         b1.action_create_invoice()
         self.assertEqual(b1.state, 'invoiced')
+
+    def test_11_room_search_wizard_with_new_guest_by_receptionist(self):
+        """TC11: Lễ tân tìm phòng trống nhanh, tạo khách mới trực tiếp và đặt phòng thành công"""
+        recep_user = self.env['res.users'].with_context(from_hotel_rbac_ui=True).create({
+            'name': 'Lễ Tân Wizard Test',
+            'login': 'test_recep_wizard_guest',
+            'hotel_role': 'receptionist',
+        })
+        now = datetime.now()
+        wiz = self.env['hotel.room.search.wizard'].with_user(recep_user).create({
+            'company_id': self.room.company_id.id,
+            'room_type_id': self.room_type.id,
+            'rent_type': 'night',
+            'check_in': now + timedelta(days=15),
+            'check_out': now + timedelta(days=17),
+        })
+        wiz.action_search_rooms()
+        self.assertIn(self.room, wiz.available_room_ids)
+
+        new_guest = self.Partner.with_user(recep_user).create({
+            'name': 'Trần Thị Khách Mới',
+            'is_company': False,
+            'phone': '0988777666',
+        })
+        wiz.write({
+            'selected_room_id': self.room.id,
+            'partner_id': new_guest.id,
+        })
+        res = wiz.action_book_room()
+        created_booking = self.Booking.browse(res['res_id'])
+        self.assertEqual(created_booking.partner_id, new_guest)
+        self.assertEqual(created_booking.room_id, self.room)

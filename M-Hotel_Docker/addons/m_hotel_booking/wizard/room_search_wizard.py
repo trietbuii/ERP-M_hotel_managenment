@@ -23,6 +23,7 @@ class HotelRoomSearchWizard(models.TransientModel):
 
     available_room_ids = fields.Many2many('hotel.room', string='Các phòng đang trống khả dụng')
     selected_room_id = fields.Many2one('hotel.room', string='Chọn phòng để đặt ngay')
+    partner_id = fields.Many2one('res.partner', string='Khách hàng')
 
     def action_search_rooms(self):
         self.ensure_one()
@@ -97,14 +98,16 @@ class HotelRoomSearchWizard(models.TransientModel):
         if not self.selected_room_id:
             raise UserError(_("Vui lòng chọn 1 phòng trong danh sách phòng trống bên dưới!"))
         
-        # Tìm khách hàng mặc định (ưu tiên Nguyễn Văn An hoặc khách hàng đầu tiên)
-        default_partner = self.env['res.partner'].search([('name', 'ilike', 'Nguyễn Văn An')], limit=1)
-        if not default_partner:
-            default_partner = self.env['res.partner'].search([('id', '!=', self.env.ref('base.partner_admin').id)], limit=1) or self.env.user.partner_id
+        partner = self.partner_id
+        if not partner:
+            # Tìm khách hàng mặc định nếu lễ tân chưa chọn khách ở bước tìm phòng
+            partner = self.env['res.partner'].search([('name', 'ilike', 'Nguyễn Văn An')], limit=1)
+            if not partner:
+                partner = self.env['res.partner'].search([('id', '!=', self.env.ref('base.partner_admin').id)], limit=1) or self.env.user.partner_id
 
         vals = {
             'company_id': self.company_id.id,
-            'partner_id': default_partner.id,
+            'partner_id': partner.id,
             'room_id': self.selected_room_id.id,
             'rent_type': self.rent_type,
         }

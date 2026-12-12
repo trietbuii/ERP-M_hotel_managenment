@@ -34,6 +34,10 @@
                 </field>
                 <group invisible="not available_room_ids">
                     <field name="selected_room_id" domain="[('id', 'in', available_room_ids)]" placeholder="Chọn phòng muốn đặt..."/>
+                    <field name="partner_id"
+                           domain="[('user_ids', '=', False)]"
+                           context="{'default_is_company': False, 'form_view_ref': 'm_hotel_base.view_hotel_guest_form'}"
+                           placeholder="Chọn khách hoặc gõ tên tạo mới (bỏ trống sẽ chọn mặc định)..."/>
                 </group>
                 <footer>
                     <button name="action_book_room" string="Đặt Phòng Này Ngay" type="object" class="btn-success" invisible="not selected_room_id"/>
