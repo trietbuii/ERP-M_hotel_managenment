@@ -1,0 +1,140 @@
+<mxfile host="app.diagrams.net" agent="M-Hotel BPMN 2.0 Engine - Preventive Maintenance Standard">
+  <diagram name="3.9 - BPMN Quy trinh bao duong dinh ky thiet bi" id="bpmn_3_9_preventive">
+    <mxGraphModel dx="858" dy="468" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1790" pageHeight="625" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool_mhotel" parent="1" style="swimlane;html=1;horizontal=0;startSize=40;collapsible=0;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Khách sạn M" vertex="1">
+          <mxGeometry height="585" width="1750" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_maint" parent="pool_mhotel" style="swimlane;html=1;horizontal=0;startSize=46;collapsible=0;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;" value="Bộ phận Kỹ thuật &amp; Bảo trì" vertex="1">
+          <mxGeometry height="215" width="1710" x="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_start" parent="lane_maint" style="shape=mxgraph.bpmn.event;perimeter=ellipsePerimeter;aspect=fixed;outline=standard;symbol=timer;labelBackgroundColor=#ffffff;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;" value="Đến hạn bảo dưỡng&#xa;định kỳ" vertex="1">
+          <mxGeometry height="38" width="38" x="62" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="step_1" parent="lane_maint" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=user;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Rà soát danh mục&lt;br&gt;tài sản đến hạn&lt;br&gt;bảo dưỡng" vertex="1">
+          <mxGeometry height="70" width="125" x="118" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="step_2" parent="lane_maint" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=user;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Khởi tạo Phiếu&lt;br&gt;bảo dưỡng định kỳ" vertex="1">
+          <mxGeometry height="70" width="120" x="259" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="step_6" parent="lane_maint" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=user;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Phân công KTV và&lt;br&gt;ấn định thời gian&lt;br&gt;xử lý" vertex="1">
+          <mxGeometry height="70" width="125" x="735" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="step_7" parent="lane_maint" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=user;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Tiếp nhận lệnh &amp;amp;&lt;br&gt;chuyển Đang&lt;br&gt;thực hiện" vertex="1">
+          <mxGeometry height="70" width="120" x="876" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="step_8" parent="lane_maint" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=manual;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Khảo sát, bảo dưỡng,&lt;br&gt;đo gas &amp;amp; an toàn&lt;br&gt;điện" vertex="1">
+          <mxGeometry height="70" width="130" x="1012" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="step_11_split_gw" parent="lane_maint" style="shape=mxgraph.bpmn.shape;perimeter=rhombusPerimeter;background=gateway;outline=none;symbol=exclusiveGw;labelBackgroundColor=#ffffff;fontSize=11;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;" value="Linh kiện&#xa;hao mòn?" vertex="1">
+          <mxGeometry height="44" width="44" x="1160" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="step_11_part" parent="lane_maint" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=manual;spacingTop=16;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Thay thế linh kiện&lt;br&gt;phòng ngừa" vertex="1">
+          <mxGeometry height="58" width="120" x="1122" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="step_11_merge_gw" parent="lane_maint" style="shape=mxgraph.bpmn.shape;perimeter=rhombusPerimeter;background=gateway;outline=none;symbol=exclusiveGw;labelBackgroundColor=#ffffff;fontSize=11;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="44" width="44" x="1282" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="step_12" parent="lane_maint" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=manual;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Vận hành chạy thử&lt;br&gt;nghiệm tải 20 phút" vertex="1">
+          <mxGeometry height="70" width="120" x="1344" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="step_13" parent="lane_maint" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=user;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Cập nhật thời lượng&lt;br&gt;&amp;amp; chuyển Đã sửa&lt;br&gt;chữa" vertex="1">
+          <mxGeometry height="70" width="125" x="1480" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_hk" parent="pool_mhotel" style="swimlane;html=1;horizontal=0;startSize=46;collapsible=0;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;" value="Bộ phận buồng phòng" vertex="1">
+          <mxGeometry height="195" width="1710" x="40" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="step_4" parent="lane_hk" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=user;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Kiểm tra trạng thái&lt;br&gt;phòng trên Sơ đồ&lt;br&gt;phòng trực quan" vertex="1">
+          <mxGeometry height="70" width="130" x="405" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="step_5_split_gw" parent="lane_hk" style="shape=mxgraph.bpmn.shape;perimeter=rhombusPerimeter;background=gateway;outline=none;symbol=exclusiveGw;labelBackgroundColor=#ffffff;fontSize=11;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;" value="Phòng đang&#xa;có khách?" vertex="1">
+          <mxGeometry height="44" width="44" x="553" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step_5_resched" parent="lane_hk" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=user;spacingTop=16;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Dời lịch bảo dưỡng&lt;br&gt;sang sau check-out" vertex="1">
+          <mxGeometry height="56" width="120" x="515" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="step_5_merge_gw" parent="lane_hk" style="shape=mxgraph.bpmn.shape;perimeter=rhombusPerimeter;background=gateway;outline=none;symbol=exclusiveGw;labelBackgroundColor=#ffffff;fontSize=11;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontFamily=Helvetica;fontColor=#000000;" value="" vertex="1">
+          <mxGeometry height="44" width="44" x="673" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="step_14_hk" parent="lane_hk" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=user;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Nghiệm thu buồng&lt;br&gt;phòng &amp;amp; thiết bị&lt;br&gt;trên Chatter" vertex="1">
+          <mxGeometry height="70" width="125" x="1480" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_erp" parent="pool_mhotel" style="swimlane;html=1;horizontal=0;startSize=46;collapsible=0;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontColor=#000000;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1;" value="Hệ thống ERP Odoo" vertex="1">
+          <mxGeometry height="175" width="1710" x="40" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="step_3" parent="lane_erp" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=service;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Tự động liên kết&lt;br&gt;thông tin phòng P.104&lt;br&gt;&amp;amp; hồ sơ thiết bị" vertex="1">
+          <mxGeometry height="70" width="140" x="249" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="step_14_erp" parent="lane_erp" style="shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=7;container=1;expand=0;collapsible=0;fontSize=12;taskMarker=service;spacingTop=18;spacingBottom=4;spacingLeft=6;spacingRight=6;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontColor=#000000;align=center;verticalAlign=middle;" value="Tự động cộng dồn số&lt;br&gt;lần bảo trì &amp;amp; lên lịch&lt;br&gt;chu kỳ tiếp" vertex="1">
+          <mxGeometry height="70" width="125" x="1480" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_end" parent="lane_erp" style="shape=mxgraph.bpmn.event;perimeter=ellipsePerimeter;aspect=fixed;outline=end;symbol=general;labelBackgroundColor=#ffffff;fontSize=11;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2.5;fontFamily=Helvetica;fontColor=#000000;" value="Hoàn tất bảo dưỡng&#xa;định kỳ thiết bị" vertex="1">
+          <mxGeometry height="38" width="38" x="1627" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="pool_mhotel" source="e_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="pool_mhotel" source="step_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="pool_mhotel" source="step_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="pool_mhotel" source="step_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="pool_mhotel" source="step_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_5_split_gw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6_no" edge="1" parent="pool_mhotel" source="step_5_split_gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_5_merge_gw" value="Phòng trống">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6_yes" edge="1" parent="pool_mhotel" source="step_5_split_gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_5_resched" value="Có khách">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6_merge" edge="1" parent="pool_mhotel" source="step_5_resched" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=1;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_5_merge_gw" value="Sau check-out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="pool_mhotel" source="step_5_merge_gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="pool_mhotel" source="step_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="pool_mhotel" source="step_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="pool_mhotel" source="step_8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_11_split_gw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13_no" edge="1" parent="pool_mhotel" source="step_11_split_gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_11_merge_gw" value="Bình thường">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13_yes" edge="1" parent="pool_mhotel" source="step_11_split_gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_11_part" value="Có">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13_merge" edge="1" parent="pool_mhotel" source="step_11_part" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0.5;entryY=1;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_11_merge_gw" value="Đã thay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" edge="1" parent="pool_mhotel" source="step_11_merge_gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" edge="1" parent="pool_mhotel" source="step_12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f16" edge="1" parent="pool_mhotel" source="step_13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_14_hk" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f17" edge="1" parent="pool_mhotel" source="step_14_hk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="step_14_erp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f18" edge="1" parent="pool_mhotel" source="step_14_erp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;strokeWidth=1.2;fontSize=11;fontColor=#000000;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" target="e_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+
